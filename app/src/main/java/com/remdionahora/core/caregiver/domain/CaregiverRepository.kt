@@ -1,0 +1,5 @@
+package com.remdionahora.core.caregiver.domain
+
+interface CaregiverRepository {
+    suspend fun listDependents(): Result<List<DependentSummary>>
+}

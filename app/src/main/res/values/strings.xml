@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Remédio na Hora</string>
+    <string name="demo_profile_headline">Escolha o perfil de demonstração</string>
+    <string name="demo_profile_supporting">Troque entre paciente e cuidador. O último perfil fica salvo neste dispositivo.</string>
+    <string name="demo_profile_patient">Paciente</string>
+    <string name="demo_profile_caregiver">Cuidador</string>
+    <string name="action_switch_demo_profile">Trocar perfil de demonstração</string>
+    <string name="demo_profile_loading">Carregando perfil de demonstração</string>
+    <string name="patient_hub_title">Experiência do paciente</string>
+    <string name="patient_hub_supporting">Em breve: lista de remédios, horários, doses tomadas e estoque baixo.</string>
+    <string name="caregiver_hub_title">Experiência do cuidador</string>
+    <string name="caregiver_hub_supporting">Em breve: dependentes, confirmação remota de doses e alertas de atraso.</string>
 </resources>

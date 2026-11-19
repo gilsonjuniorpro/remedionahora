@@ -27,6 +27,9 @@
     <string name="action_mark_dose_taken">Marcar dose tomada</string>
     <string name="action_show_low_stock_only">Mostrar só estoque baixo</string>
     <string name="action_show_all_medications">Mostrar todos os remédios</string>
+    <string name="action_sort_by_name">Ordenar: nome</string>
+    <string name="action_sort_by_stock_asc">Ordenar: estoque crescente</string>
+    <string name="action_sort_by_stock_desc">Ordenar: estoque decrescente</string>
     <string name="caregiver_dependents_title">Dependentes</string>
     <string name="caregiver_dependents_supporting">Acompanhe pendências e confirme doses remotamente nesta demonstração offline.</string>
     <string name="caregiver_dependents_loading">Carregando dependentes</string>

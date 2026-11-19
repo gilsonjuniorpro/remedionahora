@@ -22,6 +22,7 @@ class MedicationListViewModel @Inject constructor(
 
     private var showOnlyLowStock: Boolean = false
     private var searchQuery: String = ""
+    private var sortOrder: MedicationSortOrder = MedicationSortOrder.NAME
     private var cached: List<MedicationSummary> = emptyList()
 
     init {
@@ -55,6 +56,15 @@ class MedicationListViewModel @Inject constructor(
         publishCachedSuccess()
     }
 
+    fun onCycleSortOrder() {
+        sortOrder = when (sortOrder) {
+            MedicationSortOrder.NAME -> MedicationSortOrder.REMAINING_ASC
+            MedicationSortOrder.REMAINING_ASC -> MedicationSortOrder.REMAINING_DESC
+            MedicationSortOrder.REMAINING_DESC -> MedicationSortOrder.NAME
+        }
+        publishCachedSuccess()
+    }
+
     fun onDoseTaken(medicationId: String) {
         viewModelScope.launch {
             val result = medicationRepository.markDoseTaken(medicationId)
@@ -75,6 +85,7 @@ class MedicationListViewModel @Inject constructor(
                 current.content.copy(
                     showOnlyLowStock = showOnlyLowStock,
                     searchQuery = searchQuery,
+                    sortOrder = sortOrder,
                 ),
             )
         } else if (cached.isNotEmpty()) {
@@ -87,6 +98,7 @@ class MedicationListViewModel @Inject constructor(
             medications = medications,
             showOnlyLowStock = showOnlyLowStock,
             searchQuery = searchQuery,
+            sortOrder = sortOrder,
         )
 }
 

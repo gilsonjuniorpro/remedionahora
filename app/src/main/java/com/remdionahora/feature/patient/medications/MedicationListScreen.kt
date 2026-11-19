@@ -43,6 +43,7 @@ fun MedicationListRoute(
         onDoseTaken = viewModel::onDoseTaken,
         onToggleLowStockFilter = viewModel::onToggleLowStockFilter,
         onSearchQueryChange = viewModel::onSearchQueryChange,
+        onCycleSortOrder = viewModel::onCycleSortOrder,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -55,6 +56,7 @@ fun MedicationListScreen(
     onDoseTaken: (String) -> Unit,
     onToggleLowStockFilter: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
+    onCycleSortOrder: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -115,6 +117,18 @@ fun MedicationListScreen(
                     stringResource(R.string.patient_medications_filter_a11y_on)
                 } else {
                     stringResource(R.string.patient_medications_filter_a11y_off)
+                }
+                OutlinedButton(
+                    onClick = onCycleSortOrder,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = when (uiState.content.sortOrder) {
+                            MedicationSortOrder.NAME -> stringResource(R.string.action_sort_by_name)
+                            MedicationSortOrder.REMAINING_ASC -> stringResource(R.string.action_sort_by_stock_asc)
+                            MedicationSortOrder.REMAINING_DESC -> stringResource(R.string.action_sort_by_stock_desc)
+                        },
+                    )
                 }
                 OutlinedButton(
                     onClick = onToggleLowStockFilter,

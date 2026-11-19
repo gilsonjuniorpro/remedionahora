@@ -20,4 +20,6 @@
     <string name="action_retry">Tentar de novo</string>
     <string name="patient_medication_next_dose">Próxima dose: %1$s</string>
     <string name="action_mark_dose_taken">Marcar dose tomada</string>
+    <string name="action_show_low_stock_only">Mostrar só estoque baixo</string>
+    <string name="action_show_all_medications">Mostrar todos os remédios</string>
 </resources>

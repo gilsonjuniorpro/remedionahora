@@ -4,10 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.remdionahora.core.medication.domain.MedicationError
 import com.remdionahora.core.medication.domain.MedicationRepository
+import com.remdionahora.core.medication.domain.MedicationSummary
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -19,6 +21,9 @@ class MedicationListViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<MedicationListUiState>(MedicationListUiState.Loading)
     val uiState: StateFlow<MedicationListUiState> = _uiState.asStateFlow()
 
+    private var showOnlyLowStock: Boolean = false
+    private var cached: List<MedicationSummary> = emptyList()
+
     init {
         refresh()
     }
@@ -29,8 +34,11 @@ class MedicationListViewModel @Inject constructor(
             val result = medicationRepository.listMedications()
             _uiState.value = result.fold(
                 onSuccess = { medications ->
+                    cached = medications
                     if (medications.isEmpty()) MedicationListUiState.Empty
-                    else MedicationListUiState.Success(medications)
+                    else MedicationListUiState.Success(
+                        MedicationListContent(medications, showOnlyLowStock),
+                    )
                 },
                 onFailure = { error ->
                     MedicationListUiState.Error(reason = error.toReason(), canRetry = true)
@@ -39,17 +47,30 @@ class MedicationListViewModel @Inject constructor(
         }
     }
 
+    fun onToggleLowStockFilter() {
+        showOnlyLowStock = !showOnlyLowStock
+        val current = _uiState.value
+        if (current is MedicationListUiState.Success) {
+            _uiState.value = MedicationListUiState.Success(
+                current.content.copy(showOnlyLowStock = showOnlyLowStock),
+            )
+        } else if (cached.isNotEmpty()) {
+            _uiState.value = MedicationListUiState.Success(
+                MedicationListContent(cached, showOnlyLowStock),
+            )
+        }
+    }
+
     fun onDoseTaken(medicationId: String) {
         viewModelScope.launch {
             val result = medicationRepository.markDoseTaken(medicationId)
-            result.onSuccess {
-                refresh()
-            }.onFailure { error ->
-                _uiState.value = MedicationListUiState.Error(
-                    reason = error.toReason(),
-                    canRetry = true,
-                )
-            }
+            result.onSuccess { refresh() }
+                .onFailure { error ->
+                    _uiState.value = MedicationListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
         }
     }
 }

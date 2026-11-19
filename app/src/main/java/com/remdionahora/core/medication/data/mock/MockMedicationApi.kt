@@ -32,6 +32,11 @@ class MockMedicationApi @Inject constructor(
             current.copy(remainingDoses = remaining - 1)
         }
 
+    fun resetStock() {
+        stock.clear()
+        MedicationSeed.medications.forEach { stock[it.id] = it.remainingDoses }
+    }
+
     private fun currentMedications(): List<MedicationDto> =
         MedicationSeed.medications.map { seed ->
             seed.copy(remainingDoses = stock[seed.id] ?: seed.remainingDoses)

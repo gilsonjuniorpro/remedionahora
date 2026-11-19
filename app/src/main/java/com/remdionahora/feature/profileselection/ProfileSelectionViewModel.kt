@@ -38,4 +38,10 @@ class ProfileSelectionViewModel @Inject constructor(
             demoSessionRepository.selectProfile(profile)
         }
     }
+
+    fun onResetDemo() {
+        viewModelScope.launch {
+            demoSessionRepository.resetDemo()
+        }
+    }
 }

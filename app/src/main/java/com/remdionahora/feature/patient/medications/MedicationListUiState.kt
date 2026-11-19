@@ -2,19 +2,32 @@ package com.remdionahora.feature.patient.medications
 
 import com.remdionahora.core.medication.domain.MedicationSummary
 
+enum class MedicationSortOrder {
+    NAME,
+    REMAINING_ASC,
+    REMAINING_DESC,
+}
+
 data class MedicationListContent(
     val medications: List<MedicationSummary>,
     val showOnlyLowStock: Boolean = false,
     val searchQuery: String = "",
+    val sortOrder: MedicationSortOrder = MedicationSortOrder.NAME,
 ) {
     val visibleMedications: List<MedicationSummary>
-        get() = medications
-            .asSequence()
-            .filter { !showOnlyLowStock || it.isLowStock }
-            .filter {
-                searchQuery.isBlank() || it.name.contains(searchQuery.trim(), ignoreCase = true)
+        get() {
+            val filtered = medications
+                .asSequence()
+                .filter { !showOnlyLowStock || it.isLowStock }
+                .filter {
+                    searchQuery.isBlank() || it.name.contains(searchQuery.trim(), ignoreCase = true)
+                }
+            return when (sortOrder) {
+                MedicationSortOrder.NAME -> filtered.sortedBy { it.name.lowercase() }.toList()
+                MedicationSortOrder.REMAINING_ASC -> filtered.sortedBy { it.remainingDoses }.toList()
+                MedicationSortOrder.REMAINING_DESC -> filtered.sortedByDescending { it.remainingDoses }.toList()
             }
-            .toList()
+        }
 
     val isFilteredEmpty: Boolean
         get() = medications.isNotEmpty() && visibleMedications.isEmpty()

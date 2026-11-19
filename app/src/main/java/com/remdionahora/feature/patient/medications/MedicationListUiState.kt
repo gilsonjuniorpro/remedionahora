@@ -8,6 +8,9 @@ data class MedicationListContent(
 ) {
     val visibleMedications: List<MedicationSummary>
         get() = if (showOnlyLowStock) medications.filter { it.isLowStock } else medications
+
+    val isFilteredEmpty: Boolean
+        get() = showOnlyLowStock && medications.isNotEmpty() && visibleMedications.isEmpty()
 }
 
 sealed interface MedicationListUiState {

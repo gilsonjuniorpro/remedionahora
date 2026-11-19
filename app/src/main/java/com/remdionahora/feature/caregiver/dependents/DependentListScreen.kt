@@ -20,11 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remdionahora.R
 import com.remdionahora.core.caregiver.domain.DependentSummary
+import com.remdionahora.core.ui.DemoStatusMessage
 
 @Composable
 fun DependentListRoute(
@@ -73,31 +75,51 @@ fun DependentListScreen(
                         .semantics { contentDescription = loading },
                 )
             }
-            DependentListUiState.Empty -> Text(stringResource(R.string.caregiver_dependents_empty))
+            DependentListUiState.Empty -> {
+                DemoStatusMessage(message = stringResource(R.string.caregiver_dependents_empty))
+            }
             is DependentListUiState.Error -> {
-                Text(stringResource(R.string.caregiver_dependents_error), color = MaterialTheme.colorScheme.error)
-                if (uiState.canRetry) {
-                    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.action_retry))
-                    }
-                }
+                DemoStatusMessage(
+                    message = stringResource(R.string.caregiver_dependents_error),
+                    isError = true,
+                    actionLabel = if (uiState.canRetry) stringResource(R.string.action_retry) else null,
+                    onAction = if (uiState.canRetry) onRetry else null,
+                )
             }
             is DependentListUiState.Success -> {
-                OutlinedButton(onClick = onTogglePendingFilter, modifier = Modifier.fillMaxWidth()) {
+                val filterState = if (uiState.content.showOnlyPending) {
+                    stringResource(R.string.caregiver_dependents_filter_a11y_on)
+                } else {
+                    stringResource(R.string.caregiver_dependents_filter_a11y_off)
+                }
+                OutlinedButton(
+                    onClick = onTogglePendingFilter,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { stateDescription = filterState },
+                ) {
                     Text(
                         if (uiState.content.showOnlyPending) stringResource(R.string.action_show_all_dependents)
                         else stringResource(R.string.action_show_pending_only),
                     )
                 }
-                LazyColumn(
-                    contentPadding = PaddingValues(bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    items(uiState.content.visibleDependents, key = { it.id }) { dependent ->
-                        DependentRow(
-                            dependent = dependent,
-                            onConfirmRemoteDose = onConfirmRemoteDose,
-                        )
+                if (uiState.content.isFilteredEmpty) {
+                    DemoStatusMessage(
+                        message = stringResource(R.string.caregiver_dependents_filter_empty),
+                        actionLabel = stringResource(R.string.action_show_all_dependents),
+                        onAction = onTogglePendingFilter,
+                    )
+                } else {
+                    LazyColumn(
+                        contentPadding = PaddingValues(bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(uiState.content.visibleDependents, key = { it.id }) { dependent ->
+                            DependentRow(
+                                dependent = dependent,
+                                onConfirmRemoteDose = onConfirmRemoteDose,
+                            )
+                        }
                     }
                 }
             }

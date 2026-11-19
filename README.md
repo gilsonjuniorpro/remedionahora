@@ -85,6 +85,24 @@ app/
 Pull requests and pushes to `main` run **Android CI** (GitHub Actions):
 `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:app:lintDebug`.
 
+### Screenshots
+
+With a device or emulator connected (API 34+):
+
+```bash
+./scripts/capture-demo-screenshots.sh
+```
+
+This installs the debug build and writes:
+
+| File | Screen |
+|------|--------|
+| `docs/screenshots/01-profile-selection.png` | Demo profile selection |
+| `docs/screenshots/02-patient-medications.png` | Paciente medication list |
+| `docs/screenshots/03-caregiver-dependents.png` | Cuidador dependents list |
+
+Optional: set `ANDROID_SERIAL` when more than one adb device is attached, then commit the three PNGs into `docs/screenshots/` so they can be embedded in this README.
+
 ---
 
 ## Status board
@@ -109,6 +127,7 @@ quality sections match what landed on `main`.
 - [x] GitHub Actions CI (assemble + unit tests + lint)
 - [x] Caregiver remote dose confirmation
 - [x] Filtered empty states + TalkBack liveRegion / filter state
+- [x] Demo screenshot capture script for README assets
 
 ### Phase 2 — real API
 

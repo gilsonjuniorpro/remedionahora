@@ -45,4 +45,14 @@ class DependentListViewModel @Inject constructor(
             _uiState.value = DependentListUiState.Success(DependentListContent(cached, showOnlyPending))
         }
     }
+
+    fun onConfirmRemoteDose(dependentId: String) {
+        viewModelScope.launch {
+            caregiverRepository.confirmRemoteDose(dependentId)
+                .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = DependentListUiState.Error(canRetry = true)
+                }
+        }
+    }
 }

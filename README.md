@@ -80,6 +80,11 @@ app/
 ./gradlew testDebugUnitTest
 ```
 
+### CI
+
+Pull requests and pushes to `main` run **Android CI** (GitHub Actions):
+`:app:assembleDebug`, `:app:testDebugUnitTest`, and `:app:lintDebug`.
+
 ---
 
 ## Status board
@@ -101,6 +106,7 @@ quality sections match what landed on `main`.
 - [x] Low-stock filter
 - [x] Caregiver dependents + pending filter
 - [x] Demo reset + controllable latency/failures
+- [x] GitHub Actions CI (assemble + unit tests + lint)
 
 ### Phase 2 — real API
 

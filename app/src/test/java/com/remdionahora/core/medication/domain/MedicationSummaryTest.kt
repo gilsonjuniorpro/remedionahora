@@ -13,6 +13,7 @@ class MedicationSummaryTest {
             dosageLabel = "50 mg",
             remainingDoses = 5,
             lowStockThreshold = 5,
+            scheduleLabels = listOf("08:00"),
         )
         assertThat(medication.isLowStock).isTrue()
     }
@@ -25,7 +26,9 @@ class MedicationSummaryTest {
             dosageLabel = "50 mg",
             remainingDoses = 6,
             lowStockThreshold = 5,
+            scheduleLabels = listOf("08:00"),
         )
         assertThat(medication.isLowStock).isFalse()
     }
+
 }

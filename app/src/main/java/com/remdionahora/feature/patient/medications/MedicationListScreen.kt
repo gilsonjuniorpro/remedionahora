@@ -156,5 +156,12 @@ private fun MedicationRow(
                 MaterialTheme.colorScheme.onSurfaceVariant
             },
         )
+        medication.nextDoseLabel?.let { nextDose ->
+            Text(
+                text = stringResource(R.string.patient_medication_next_dose, nextDose),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }

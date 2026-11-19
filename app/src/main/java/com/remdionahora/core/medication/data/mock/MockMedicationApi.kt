@@ -32,6 +32,14 @@ class MockMedicationApi @Inject constructor(
             current.copy(remainingDoses = remaining - 1)
         }
 
+    override suspend fun refillStock(medicationId: String): MedicationDto =
+        networkSimulator.run {
+            val seed = MedicationSeed.medications.firstOrNull { it.id == medicationId }
+                ?: throw MedicationError.NotFound()
+            stock[medicationId] = seed.remainingDoses
+            seed
+        }
+
     fun resetStock() {
         stock.clear()
         MedicationSeed.medications.forEach { stock[it.id] = it.remainingDoses }

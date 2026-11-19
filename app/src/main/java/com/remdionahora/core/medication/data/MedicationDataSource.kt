@@ -6,4 +6,5 @@ import com.remdionahora.core.medication.data.dto.MedicationDto
 interface MedicationDataSource {
     suspend fun listMedications(): ListMedicationsResponseDto
     suspend fun markDoseTaken(medicationId: String): MedicationDto
+    suspend fun refillStock(medicationId: String): MedicationDto
 }

@@ -41,6 +41,7 @@ fun MedicationListRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onDoseTaken = viewModel::onDoseTaken,
+        onRefillStock = viewModel::onRefillStock,
         onToggleLowStockFilter = viewModel::onToggleLowStockFilter,
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onCycleSortOrder = viewModel::onCycleSortOrder,
@@ -54,6 +55,7 @@ fun MedicationListScreen(
     uiState: MedicationListUiState,
     onRetry: () -> Unit,
     onDoseTaken: (String) -> Unit,
+    onRefillStock: (String) -> Unit,
     onToggleLowStockFilter: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onCycleSortOrder: () -> Unit,
@@ -165,7 +167,11 @@ fun MedicationListScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         items(uiState.content.visibleMedications, key = { it.id }) { medication ->
-                            MedicationRow(medication = medication, onDoseTaken = onDoseTaken)
+                            MedicationRow(
+                                medication = medication,
+                                onDoseTaken = onDoseTaken,
+                                onRefillStock = onRefillStock,
+                            )
                         }
                     }
                 }
@@ -178,6 +184,7 @@ fun MedicationListScreen(
 private fun MedicationRow(
     medication: MedicationSummary,
     onDoseTaken: (String) -> Unit,
+    onRefillStock: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(
@@ -231,6 +238,12 @@ private fun MedicationRow(
             enabled = medication.remainingDoses > 0,
         ) {
             Text(text = stringResource(R.string.action_mark_dose_taken))
+        }
+        OutlinedButton(
+            onClick = { onRefillStock(medication.id) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_refill_stock))
         }
     }
 }

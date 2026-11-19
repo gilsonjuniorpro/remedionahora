@@ -13,7 +13,7 @@ Application ID: `com.remdionahora`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Paciente** | Medication list, search, sort, next dose, mark taken, low-stock filter, empty/a11y states | Remote reminders / push |
+| **Paciente** | Medication list, search, sort, refill, next dose, mark taken, low-stock filter, empty/a11y states | Remote reminders / push |
 | **Cuidador** | Dependents list, pending filter, remote dose confirmation, empty/a11y states | Push / multi-device sync |
 
 The last selected demo profile is persisted with **DataStore** on device.
@@ -130,6 +130,7 @@ quality sections match what landed on `main`.
 - [x] Demo screenshot capture script for README assets
 - [x] Patient medication name search
 - [x] Patient medication sort orders
+- [x] Patient medication stock refill
 
 ### Phase 2 — real API
 

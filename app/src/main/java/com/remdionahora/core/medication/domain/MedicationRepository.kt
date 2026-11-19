@@ -8,4 +8,6 @@ interface MedicationRepository {
     suspend fun listMedications(): Result<List<MedicationSummary>>
 
     suspend fun markDoseTaken(medicationId: String): Result<MedicationSummary>
+
+    suspend fun refillStock(medicationId: String): Result<MedicationSummary>
 }

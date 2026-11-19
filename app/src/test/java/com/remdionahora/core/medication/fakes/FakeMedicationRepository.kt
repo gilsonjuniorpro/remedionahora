@@ -6,12 +6,17 @@ import com.remdionahora.core.medication.domain.MedicationSummary
 class FakeMedicationRepository(
     private var result: Result<List<MedicationSummary>> = Result.success(emptyList()),
     private var markResult: Result<MedicationSummary> = Result.failure(IllegalStateException("unset")),
+    private var refillResult: Result<MedicationSummary> = Result.failure(IllegalStateException("unset")),
 ) : MedicationRepository {
     var listCalls: Int = 0
         private set
     var markCalls: Int = 0
         private set
+    var refillCalls: Int = 0
+        private set
     var lastMarkedId: String? = null
+        private set
+    var lastRefilledId: String? = null
         private set
 
     fun setResult(value: Result<List<MedicationSummary>>) {
@@ -20,6 +25,10 @@ class FakeMedicationRepository(
 
     fun setMarkResult(value: Result<MedicationSummary>) {
         markResult = value
+    }
+
+    fun setRefillResult(value: Result<MedicationSummary>) {
+        refillResult = value
     }
 
     override suspend fun listMedications(): Result<List<MedicationSummary>> {
@@ -31,5 +40,11 @@ class FakeMedicationRepository(
         markCalls += 1
         lastMarkedId = medicationId
         return markResult
+    }
+
+    override suspend fun refillStock(medicationId: String): Result<MedicationSummary> {
+        refillCalls += 1
+        lastRefilledId = medicationId
+        return refillResult
     }
 }

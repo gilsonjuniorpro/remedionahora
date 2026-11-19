@@ -21,11 +21,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.remdionahora.R
 import com.remdionahora.core.medication.domain.MedicationSummary
+import com.remdionahora.core.ui.DemoStatusMessage
 
 @Composable
 fun MedicationListRoute(
@@ -85,27 +87,27 @@ fun MedicationListScreen(
                 )
             }
             MedicationListUiState.Empty -> {
-                Text(
-                    text = stringResource(R.string.patient_medications_empty),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+                DemoStatusMessage(message = stringResource(R.string.patient_medications_empty))
             }
             is MedicationListUiState.Error -> {
-                Text(
-                    text = stringResource(R.string.patient_medications_error),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.error,
+                DemoStatusMessage(
+                    message = stringResource(R.string.patient_medications_error),
+                    isError = true,
+                    actionLabel = if (uiState.canRetry) stringResource(R.string.action_retry) else null,
+                    onAction = if (uiState.canRetry) onRetry else null,
                 )
-                if (uiState.canRetry) {
-                    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
-                        Text(text = stringResource(R.string.action_retry))
-                    }
-                }
             }
             is MedicationListUiState.Success -> {
+                val filterState = if (uiState.content.showOnlyLowStock) {
+                    stringResource(R.string.patient_medications_filter_a11y_on)
+                } else {
+                    stringResource(R.string.patient_medications_filter_a11y_off)
+                }
                 OutlinedButton(
                     onClick = onToggleLowStockFilter,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { stateDescription = filterState },
                 ) {
                     Text(
                         text = if (uiState.content.showOnlyLowStock) {
@@ -115,13 +117,21 @@ fun MedicationListScreen(
                         },
                     )
                 }
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    items(uiState.content.visibleMedications, key = { it.id }) { medication ->
-                        MedicationRow(medication = medication, onDoseTaken = onDoseTaken)
+                if (uiState.content.isFilteredEmpty) {
+                    DemoStatusMessage(
+                        message = stringResource(R.string.patient_medications_filter_empty),
+                        actionLabel = stringResource(R.string.action_show_all_medications),
+                        onAction = onToggleLowStockFilter,
+                    )
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        items(uiState.content.visibleMedications, key = { it.id }) { medication ->
+                            MedicationRow(medication = medication, onDoseTaken = onDoseTaken)
+                        }
                     }
                 }
             }

@@ -14,7 +14,10 @@
     <string name="patient_medications_supporting">Lista offline com estoque e horários da demonstração.</string>
     <string name="patient_medications_loading">Carregando remédios</string>
     <string name="patient_medications_empty">Nenhum remédio cadastrado nesta demonstração.</string>
+    <string name="patient_medications_filter_empty">Nenhum remédio com estoque baixo neste filtro.</string>
     <string name="patient_medications_error">Não foi possível carregar os remédios. Tente de novo.</string>
+    <string name="patient_medications_filter_a11y_on">Filtro de estoque baixo ativo</string>
+    <string name="patient_medications_filter_a11y_off">Filtro de estoque baixo desligado</string>
     <string name="patient_medication_remaining">Restam %1$d doses</string>
     <string name="patient_medication_row_a11y">%1$s, %2$s, restam %3$d doses</string>
     <string name="action_retry">Tentar de novo</string>
@@ -26,7 +29,10 @@
     <string name="caregiver_dependents_supporting">Acompanhe pendências e confirme doses remotamente nesta demonstração offline.</string>
     <string name="caregiver_dependents_loading">Carregando dependentes</string>
     <string name="caregiver_dependents_empty">Nenhum dependente cadastrado nesta demonstração.</string>
+    <string name="caregiver_dependents_filter_empty">Nenhum dependente com dose pendente neste filtro.</string>
     <string name="caregiver_dependents_error">Não foi possível carregar os dependentes. Tente de novo.</string>
+    <string name="caregiver_dependents_filter_a11y_on">Filtro de pendentes ativo</string>
+    <string name="caregiver_dependents_filter_a11y_off">Filtro de pendentes desligado</string>
     <string name="caregiver_dependent_pending">%1$d doses pendentes</string>
     <string name="caregiver_dependent_row_a11y">%1$s, %2$s, %3$d doses pendentes</string>
     <string name="action_show_pending_only">Mostrar só pendentes</string>

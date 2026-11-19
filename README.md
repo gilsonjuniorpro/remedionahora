@@ -13,8 +13,8 @@ Application ID: `com.remdionahora`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Paciente** | Medication list, next dose, mark taken, low-stock filter | Remote reminders / push |
-| **Cuidador** | Dependents list, pending filter, remote dose confirmation | Push / multi-device sync |
+| **Paciente** | Medication list, next dose, mark taken, low-stock filter, empty/a11y states | Remote reminders / push |
+| **Cuidador** | Dependents list, pending filter, remote dose confirmation, empty/a11y states | Push / multi-device sync |
 
 The last selected demo profile is persisted with **DataStore** on device.
 
@@ -108,6 +108,7 @@ quality sections match what landed on `main`.
 - [x] Demo reset + controllable latency/failures
 - [x] GitHub Actions CI (assemble + unit tests + lint)
 - [x] Caregiver remote dose confirmation
+- [x] Filtered empty states + TalkBack liveRegion / filter state
 
 ### Phase 2 — real API
 

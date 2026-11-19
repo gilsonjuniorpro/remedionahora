@@ -8,6 +8,9 @@ data class DependentListContent(
 ) {
     val visibleDependents: List<DependentSummary>
         get() = if (showOnlyPending) dependents.filter { it.pendingDoses > 0 } else dependents
+
+    val isFilteredEmpty: Boolean
+        get() = showOnlyPending && dependents.isNotEmpty() && visibleDependents.isEmpty()
 }
 
 sealed interface DependentListUiState {

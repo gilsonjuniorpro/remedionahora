@@ -7,15 +7,16 @@
     <string name="action_switch_demo_profile">Trocar perfil de demonstração</string>
     <string name="demo_profile_loading">Carregando perfil de demonstração</string>
     <string name="patient_hub_title">Experiência do paciente</string>
-    <string name="patient_hub_supporting">Lista de remédios da demonstração. Em breve: horários e doses tomadas.</string>
+    <string name="patient_hub_supporting">Lista com horários da próxima dose. Em breve: marcar dose tomada.</string>
     <string name="caregiver_hub_title">Experiência do cuidador</string>
     <string name="caregiver_hub_supporting">Em breve: dependentes, confirmação remota de doses e alertas de atraso.</string>
     <string name="patient_medications_title">Meus remédios</string>
-    <string name="patient_medications_supporting">Lista offline com estoque da demonstração. Em breve: horários e doses tomadas.</string>
+    <string name="patient_medications_supporting">Lista offline com estoque e horários da demonstração.</string>
     <string name="patient_medications_loading">Carregando remédios</string>
     <string name="patient_medications_empty">Nenhum remédio cadastrado nesta demonstração.</string>
     <string name="patient_medications_error">Não foi possível carregar os remédios. Tente de novo.</string>
     <string name="patient_medication_remaining">Restam %1$d doses</string>
     <string name="patient_medication_row_a11y">%1$s, %2$s, restam %3$d doses</string>
     <string name="action_retry">Tentar de novo</string>
+    <string name="patient_medication_next_dose">Próxima dose: %1$s</string>
 </resources>

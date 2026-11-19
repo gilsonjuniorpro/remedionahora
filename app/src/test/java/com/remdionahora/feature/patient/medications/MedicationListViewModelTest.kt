@@ -35,7 +35,7 @@ class MedicationListViewModelTest {
         val repository = FakeMedicationRepository(
             result = Result.success(
                 listOf(
-                    MedicationSummary("1", "Losartana", "50 mg", 12, 5),
+                    MedicationSummary("1", "Losartana", "50 mg", 12, 5, listOf("08:00")),
                 ),
             ),
         )

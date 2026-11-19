@@ -10,4 +10,5 @@ fun MedicationDto.toDomain(): MedicationSummary =
         dosageLabel = dosageLabel,
         remainingDoses = remainingDoses,
         lowStockThreshold = lowStockThreshold,
+        scheduleLabels = scheduleLabels,
     )

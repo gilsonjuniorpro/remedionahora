@@ -40,6 +40,7 @@ fun ProfileSelectionRoute(
             viewModel.onProfileSelected(profile)
             onProfileChosen(profile)
         },
+        onResetDemo = viewModel::onResetDemo,
     )
 }
 
@@ -47,6 +48,7 @@ fun ProfileSelectionRoute(
 fun ProfileSelectionScreen(
     uiState: ProfileSelectionUiState,
     onProfileClick: (DemoProfile) -> Unit,
+    onResetDemo: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -71,6 +73,12 @@ fun ProfileSelectionScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onResetDemo,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_reset_demo))
+        }
 
         if (uiState.isLoading) {
             val loadingDescription = stringResource(R.string.demo_profile_loading)

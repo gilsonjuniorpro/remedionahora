@@ -4,7 +4,9 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import com.google.common.truth.Truth.assertThat
+import com.remdionahora.core.demo.DemoNetworkSimulator
 import com.remdionahora.core.demo.domain.DemoProfile
+import com.remdionahora.core.medication.data.mock.MockMedicationApi
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
@@ -56,8 +58,10 @@ class DemoSessionRepositoryImplTest {
                 temporaryFolder.newFile("demo_session_${System.nanoTime()}.preferences_pb")
             },
         )
+        val simulator = DemoNetworkSimulator().apply { latencyMillis = 0 }
         return DemoSessionRepositoryImpl(
             dataSource = DemoSessionPreferencesDataSource(dataStore),
+            medicationApi = MockMedicationApi(simulator),
         )
     }
 }

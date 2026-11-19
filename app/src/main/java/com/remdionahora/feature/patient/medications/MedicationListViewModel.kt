@@ -9,7 +9,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -22,6 +21,7 @@ class MedicationListViewModel @Inject constructor(
     val uiState: StateFlow<MedicationListUiState> = _uiState.asStateFlow()
 
     private var showOnlyLowStock: Boolean = false
+    private var searchQuery: String = ""
     private var cached: List<MedicationSummary> = emptyList()
 
     init {
@@ -36,9 +36,7 @@ class MedicationListViewModel @Inject constructor(
                 onSuccess = { medications ->
                     cached = medications
                     if (medications.isEmpty()) MedicationListUiState.Empty
-                    else MedicationListUiState.Success(
-                        MedicationListContent(medications, showOnlyLowStock),
-                    )
+                    else MedicationListUiState.Success(currentContent(medications))
                 },
                 onFailure = { error ->
                     MedicationListUiState.Error(reason = error.toReason(), canRetry = true)
@@ -49,16 +47,12 @@ class MedicationListViewModel @Inject constructor(
 
     fun onToggleLowStockFilter() {
         showOnlyLowStock = !showOnlyLowStock
-        val current = _uiState.value
-        if (current is MedicationListUiState.Success) {
-            _uiState.value = MedicationListUiState.Success(
-                current.content.copy(showOnlyLowStock = showOnlyLowStock),
-            )
-        } else if (cached.isNotEmpty()) {
-            _uiState.value = MedicationListUiState.Success(
-                MedicationListContent(cached, showOnlyLowStock),
-            )
-        }
+        publishCachedSuccess()
+    }
+
+    fun onSearchQueryChange(query: String) {
+        searchQuery = query
+        publishCachedSuccess()
     }
 
     fun onDoseTaken(medicationId: String) {
@@ -73,6 +67,27 @@ class MedicationListViewModel @Inject constructor(
                 }
         }
     }
+
+    private fun publishCachedSuccess() {
+        val current = _uiState.value
+        if (current is MedicationListUiState.Success) {
+            _uiState.value = MedicationListUiState.Success(
+                current.content.copy(
+                    showOnlyLowStock = showOnlyLowStock,
+                    searchQuery = searchQuery,
+                ),
+            )
+        } else if (cached.isNotEmpty()) {
+            _uiState.value = MedicationListUiState.Success(currentContent(cached))
+        }
+    }
+
+    private fun currentContent(medications: List<MedicationSummary>): MedicationListContent =
+        MedicationListContent(
+            medications = medications,
+            showOnlyLowStock = showOnlyLowStock,
+            searchQuery = searchQuery,
+        )
 }
 
 private fun Throwable.toReason(): MedicationListErrorReason =

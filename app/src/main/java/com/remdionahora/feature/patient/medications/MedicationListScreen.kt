@@ -13,6 +13,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,6 +42,7 @@ fun MedicationListRoute(
         onRetry = viewModel::refresh,
         onDoseTaken = viewModel::onDoseTaken,
         onToggleLowStockFilter = viewModel::onToggleLowStockFilter,
+        onSearchQueryChange = viewModel::onSearchQueryChange,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -52,6 +54,7 @@ fun MedicationListScreen(
     onRetry: () -> Unit,
     onDoseTaken: (String) -> Unit,
     onToggleLowStockFilter: () -> Unit,
+    onSearchQueryChange: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -98,6 +101,16 @@ fun MedicationListScreen(
                 )
             }
             is MedicationListUiState.Success -> {
+                val searchLabel = stringResource(R.string.patient_medications_search_label)
+                OutlinedTextField(
+                    value = uiState.content.searchQuery,
+                    onValueChange = onSearchQueryChange,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = searchLabel },
+                    label = { Text(searchLabel) },
+                    singleLine = true,
+                )
                 val filterState = if (uiState.content.showOnlyLowStock) {
                     stringResource(R.string.patient_medications_filter_a11y_on)
                 } else {
@@ -118,10 +131,18 @@ fun MedicationListScreen(
                     )
                 }
                 if (uiState.content.isFilteredEmpty) {
+                    val emptyMessage = if (uiState.content.searchQuery.isNotBlank()) {
+                        stringResource(R.string.patient_medications_search_empty)
+                    } else {
+                        stringResource(R.string.patient_medications_filter_empty)
+                    }
                     DemoStatusMessage(
-                        message = stringResource(R.string.patient_medications_filter_empty),
+                        message = emptyMessage,
                         actionLabel = stringResource(R.string.action_show_all_medications),
-                        onAction = onToggleLowStockFilter,
+                        onAction = {
+                            if (uiState.content.searchQuery.isNotBlank()) onSearchQueryChange("")
+                            if (uiState.content.showOnlyLowStock) onToggleLowStockFilter()
+                        },
                     )
                 } else {
                     LazyColumn(

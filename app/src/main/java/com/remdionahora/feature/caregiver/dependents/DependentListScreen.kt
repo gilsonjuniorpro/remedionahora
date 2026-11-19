@@ -36,6 +36,7 @@ fun DependentListRoute(
     DependentListScreen(
         uiState = uiState,
         onRetry = viewModel::refresh,
+        onTogglePendingFilter = viewModel::onTogglePendingFilter,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -45,6 +46,7 @@ fun DependentListRoute(
 fun DependentListScreen(
     uiState: DependentListUiState,
     onRetry: () -> Unit,
+    onTogglePendingFilter: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -79,11 +81,17 @@ fun DependentListScreen(
                 }
             }
             is DependentListUiState.Success -> {
+                OutlinedButton(onClick = onTogglePendingFilter, modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        if (uiState.content.showOnlyPending) stringResource(R.string.action_show_all_dependents)
+                        else stringResource(R.string.action_show_pending_only),
+                    )
+                }
                 LazyColumn(
                     contentPadding = PaddingValues(bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(uiState.dependents, key = { it.id }) { DependentRow(it) }
+                    items(uiState.content.visibleDependents, key = { it.id }) { DependentRow(it) }
                 }
             }
         }

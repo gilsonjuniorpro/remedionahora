@@ -26,6 +26,7 @@ class DependentListViewModelTest {
             FakeCaregiverRepository(Result.success(listOf(DependentSummary("1", "Maria", "Mãe", 2)))),
         )
         advanceUntilIdle()
-        assertThat(viewModel.uiState.value).isInstanceOf(DependentListUiState.Success::class.java)
+        val state = viewModel.uiState.value as DependentListUiState.Success
+        assertThat(state.content.dependents).hasSize(1)
     }
 }

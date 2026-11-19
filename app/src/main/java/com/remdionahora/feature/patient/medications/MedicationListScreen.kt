@@ -38,6 +38,7 @@ fun MedicationListRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onDoseTaken = viewModel::onDoseTaken,
+        onToggleLowStockFilter = viewModel::onToggleLowStockFilter,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -48,6 +49,7 @@ fun MedicationListScreen(
     uiState: MedicationListUiState,
     onRetry: () -> Unit,
     onDoseTaken: (String) -> Unit,
+    onToggleLowStockFilter: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -101,12 +103,24 @@ fun MedicationListScreen(
                 }
             }
             is MedicationListUiState.Success -> {
+                OutlinedButton(
+                    onClick = onToggleLowStockFilter,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = if (uiState.content.showOnlyLowStock) {
+                            stringResource(R.string.action_show_all_medications)
+                        } else {
+                            stringResource(R.string.action_show_low_stock_only)
+                        },
+                    )
+                }
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(uiState.medications, key = { it.id }) { medication ->
+                    items(uiState.content.visibleMedications, key = { it.id }) { medication ->
                         MedicationRow(medication = medication, onDoseTaken = onDoseTaken)
                     }
                 }

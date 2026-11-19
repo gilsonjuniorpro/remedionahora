@@ -44,7 +44,7 @@ class MedicationListViewModelTest {
 
         val state = viewModel.uiState.value
         assertThat(state).isInstanceOf(MedicationListUiState.Success::class.java)
-        assertThat((state as MedicationListUiState.Success).medications).hasSize(1)
+        assertThat((state as MedicationListUiState.Success).content.medications).hasSize(1)
     }
 
     @Test

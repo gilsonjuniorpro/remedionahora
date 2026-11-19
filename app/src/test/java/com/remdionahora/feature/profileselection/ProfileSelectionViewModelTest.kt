@@ -2,6 +2,7 @@ package com.remdionahora.feature.profileselection
 
 import com.google.common.truth.Truth.assertThat
 import com.remdionahora.core.demo.domain.DemoProfile
+import com.remdionahora.core.demo.DemoNetworkSimulator
 import com.remdionahora.core.demo.fakes.FakeDemoSessionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -32,7 +33,7 @@ class ProfileSelectionViewModelTest {
     @Test
     fun init_exposesPersistedProfileWhenPresent() = runTest(dispatcher) {
         val repository = FakeDemoSessionRepository(initialProfile = DemoProfile.PATIENT)
-        val viewModel = ProfileSelectionViewModel(repository)
+        val viewModel = ProfileSelectionViewModel(repository, DemoNetworkSimulator())
 
         advanceUntilIdle()
 
@@ -46,7 +47,7 @@ class ProfileSelectionViewModelTest {
     @Test
     fun onProfileSelected_updatesSessionAndUiState() = runTest(dispatcher) {
         val repository = FakeDemoSessionRepository()
-        val viewModel = ProfileSelectionViewModel(repository)
+        val viewModel = ProfileSelectionViewModel(repository, DemoNetworkSimulator())
         advanceUntilIdle()
 
         viewModel.onProfileSelected(DemoProfile.CAREGIVER)

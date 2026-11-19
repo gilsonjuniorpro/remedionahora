@@ -1,0 +1,13 @@
+package com.remdionahora.core.medication.data.dto
+
+data class ListMedicationsResponseDto(
+    val medications: List<MedicationDto>,
+)
+
+data class MedicationDto(
+    val id: String,
+    val name: String,
+    val dosageLabel: String,
+    val remainingDoses: Int,
+    val lowStockThreshold: Int,
+)

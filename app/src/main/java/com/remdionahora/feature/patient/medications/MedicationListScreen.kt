@@ -1,0 +1,160 @@
+package com.remdionahora.feature.patient.medications
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.remdionahora.R
+import com.remdionahora.core.medication.domain.MedicationSummary
+
+@Composable
+fun MedicationListRoute(
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: MedicationListViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    MedicationListScreen(
+        uiState = uiState,
+        onRetry = viewModel::refresh,
+        onSwitchProfile = onSwitchProfile,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun MedicationListScreen(
+    uiState: MedicationListUiState,
+    onRetry: () -> Unit,
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 24.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.patient_medications_title),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        Text(
+            text = stringResource(R.string.patient_medications_supporting),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(
+            onClick = onSwitchProfile,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_switch_demo_profile))
+        }
+
+        when (uiState) {
+            MedicationListUiState.Loading -> {
+                val loading = stringResource(R.string.patient_medications_loading)
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .semantics { contentDescription = loading },
+                )
+            }
+            MedicationListUiState.Empty -> {
+                Text(
+                    text = stringResource(R.string.patient_medications_empty),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+            is MedicationListUiState.Error -> {
+                Text(
+                    text = stringResource(R.string.patient_medications_error),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.error,
+                )
+                if (uiState.canRetry) {
+                    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+                        Text(text = stringResource(R.string.action_retry))
+                    }
+                }
+            }
+            is MedicationListUiState.Success -> {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(uiState.medications, key = { it.id }) { medication ->
+                        MedicationRow(medication = medication)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MedicationRow(
+    medication: MedicationSummary,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(
+        R.string.patient_medication_row_a11y,
+        medication.name,
+        medication.dosageLabel,
+        medication.remainingDoses,
+    )
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = description },
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = medication.name,
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = medication.dosageLabel,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Text(
+            text = stringResource(
+                R.string.patient_medication_remaining,
+                medication.remainingDoses,
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (medication.isLowStock) {
+                MaterialTheme.colorScheme.error
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+        )
+    }
+}

@@ -1,0 +1,20 @@
+package com.remdionahora.core.medication.data
+
+import com.remdionahora.core.medication.data.mapper.toDomain
+import com.remdionahora.core.medication.domain.MedicationError
+import com.remdionahora.core.medication.domain.MedicationRepository
+import com.remdionahora.core.medication.domain.MedicationSummary
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class MedicationRepositoryImpl @Inject constructor(
+    private val dataSource: MedicationDataSource,
+) : MedicationRepository {
+    override suspend fun listMedications(): Result<List<MedicationSummary>> =
+        runCatching {
+            dataSource.listMedications().medications.map { it.toDomain() }
+        }.recoverCatching { error ->
+            throw MedicationError.Unavailable(error.message ?: "Medication catalog unavailable")
+        }
+}

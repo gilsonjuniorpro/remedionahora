@@ -29,4 +29,6 @@
     <string name="caregiver_dependents_error">Não foi possível carregar os dependentes. Tente de novo.</string>
     <string name="caregiver_dependent_pending">%1$d doses pendentes</string>
     <string name="caregiver_dependent_row_a11y">%1$s, %2$s, %3$d doses pendentes</string>
+    <string name="action_show_pending_only">Mostrar só pendentes</string>
+    <string name="action_show_all_dependents">Mostrar todos os dependentes</string>
 </resources>

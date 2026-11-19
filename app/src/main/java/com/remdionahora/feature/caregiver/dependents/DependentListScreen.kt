@@ -1,0 +1,111 @@
+package com.remdionahora.feature.caregiver.dependents
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.remdionahora.R
+import com.remdionahora.core.caregiver.domain.DependentSummary
+
+@Composable
+fun DependentListRoute(
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: DependentListViewModel = hiltViewModel(),
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    DependentListScreen(
+        uiState = uiState,
+        onRetry = viewModel::refresh,
+        onSwitchProfile = onSwitchProfile,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun DependentListScreen(
+    uiState: DependentListUiState,
+    onRetry: () -> Unit,
+    onSwitchProfile: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text(stringResource(R.string.caregiver_dependents_title), style = MaterialTheme.typography.headlineMedium)
+        Text(
+            stringResource(R.string.caregiver_dependents_supporting),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(onClick = onSwitchProfile, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.action_switch_demo_profile))
+        }
+        when (uiState) {
+            DependentListUiState.Loading -> {
+                val loading = stringResource(R.string.caregiver_dependents_loading)
+                CircularProgressIndicator(
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                        .semantics { contentDescription = loading },
+                )
+            }
+            DependentListUiState.Empty -> Text(stringResource(R.string.caregiver_dependents_empty))
+            is DependentListUiState.Error -> {
+                Text(stringResource(R.string.caregiver_dependents_error), color = MaterialTheme.colorScheme.error)
+                if (uiState.canRetry) {
+                    Button(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.action_retry))
+                    }
+                }
+            }
+            is DependentListUiState.Success -> {
+                LazyColumn(
+                    contentPadding = PaddingValues(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    items(uiState.dependents, key = { it.id }) { DependentRow(it) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DependentRow(dependent: DependentSummary) {
+    val a11y = stringResource(
+        R.string.caregiver_dependent_row_a11y,
+        dependent.displayName,
+        dependent.relationshipLabel,
+        dependent.pendingDoses,
+    )
+    Column(modifier = Modifier.fillMaxWidth().semantics { contentDescription = a11y }) {
+        Text(dependent.displayName, style = MaterialTheme.typography.titleMedium)
+        Text(
+            "${dependent.relationshipLabel} · " +
+                stringResource(R.string.caregiver_dependent_pending, dependent.pendingDoses),
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (dependent.pendingDoses > 0) MaterialTheme.colorScheme.error
+            else MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}

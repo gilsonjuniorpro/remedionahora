@@ -9,7 +9,7 @@
     <string name="patient_hub_title">Experiência do paciente</string>
     <string name="patient_hub_supporting">Lista com horários e ação para marcar dose tomada.</string>
     <string name="caregiver_hub_title">Experiência do cuidador</string>
-    <string name="caregiver_hub_supporting">Em breve: dependentes, confirmação remota de doses e alertas de atraso.</string>
+    <string name="caregiver_hub_supporting">Lista de dependentes da demonstração. Em breve: confirmação remota de doses.</string>
     <string name="patient_medications_title">Meus remédios</string>
     <string name="patient_medications_supporting">Lista offline com estoque e horários da demonstração.</string>
     <string name="patient_medications_loading">Carregando remédios</string>
@@ -22,4 +22,11 @@
     <string name="action_mark_dose_taken">Marcar dose tomada</string>
     <string name="action_show_low_stock_only">Mostrar só estoque baixo</string>
     <string name="action_show_all_medications">Mostrar todos os remédios</string>
+    <string name="caregiver_dependents_title">Dependentes</string>
+    <string name="caregiver_dependents_supporting">Acompanhe quem ainda tem doses pendentes nesta demonstração offline.</string>
+    <string name="caregiver_dependents_loading">Carregando dependentes</string>
+    <string name="caregiver_dependents_empty">Nenhum dependente cadastrado nesta demonstração.</string>
+    <string name="caregiver_dependents_error">Não foi possível carregar os dependentes. Tente de novo.</string>
+    <string name="caregiver_dependent_pending">%1$d doses pendentes</string>
+    <string name="caregiver_dependent_row_a11y">%1$s, %2$s, %3$d doses pendentes</string>
 </resources>

@@ -14,5 +14,7 @@ sealed interface MedicationListUiState {
 
 enum class MedicationListErrorReason {
     UNAVAILABLE,
+    NOT_FOUND,
+    OUT_OF_STOCK,
     UNKNOWN,
 }

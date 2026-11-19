@@ -37,6 +37,7 @@ fun MedicationListRoute(
     MedicationListScreen(
         uiState = uiState,
         onRetry = viewModel::refresh,
+        onDoseTaken = viewModel::onDoseTaken,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -46,6 +47,7 @@ fun MedicationListRoute(
 fun MedicationListScreen(
     uiState: MedicationListUiState,
     onRetry: () -> Unit,
+    onDoseTaken: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -105,7 +107,7 @@ fun MedicationListScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     items(uiState.medications, key = { it.id }) { medication ->
-                        MedicationRow(medication = medication)
+                        MedicationRow(medication = medication, onDoseTaken = onDoseTaken)
                     }
                 }
             }
@@ -116,6 +118,7 @@ fun MedicationListScreen(
 @Composable
 private fun MedicationRow(
     medication: MedicationSummary,
+    onDoseTaken: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(
@@ -162,6 +165,13 @@ private fun MedicationRow(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        Button(
+            onClick = { onDoseTaken(medication.id) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = medication.remainingDoses > 0,
+        ) {
+            Text(text = stringResource(R.string.action_mark_dose_taken))
         }
     }
 }

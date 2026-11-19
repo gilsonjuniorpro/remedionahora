@@ -29,19 +29,27 @@ class MedicationListViewModel @Inject constructor(
             val result = medicationRepository.listMedications()
             _uiState.value = result.fold(
                 onSuccess = { medications ->
-                    if (medications.isEmpty()) {
-                        MedicationListUiState.Empty
-                    } else {
-                        MedicationListUiState.Success(medications)
-                    }
+                    if (medications.isEmpty()) MedicationListUiState.Empty
+                    else MedicationListUiState.Success(medications)
                 },
                 onFailure = { error ->
-                    MedicationListUiState.Error(
-                        reason = error.toReason(),
-                        canRetry = true,
-                    )
+                    MedicationListUiState.Error(reason = error.toReason(), canRetry = true)
                 },
             )
+        }
+    }
+
+    fun onDoseTaken(medicationId: String) {
+        viewModelScope.launch {
+            val result = medicationRepository.markDoseTaken(medicationId)
+            result.onSuccess {
+                refresh()
+            }.onFailure { error ->
+                _uiState.value = MedicationListUiState.Error(
+                    reason = error.toReason(),
+                    canRetry = true,
+                )
+            }
         }
     }
 }
@@ -49,5 +57,7 @@ class MedicationListViewModel @Inject constructor(
 private fun Throwable.toReason(): MedicationListErrorReason =
     when (this) {
         is MedicationError.Unavailable -> MedicationListErrorReason.UNAVAILABLE
+        is MedicationError.NotFound -> MedicationListErrorReason.NOT_FOUND
+        is MedicationError.OutOfStock -> MedicationListErrorReason.OUT_OF_STOCK
         else -> MedicationListErrorReason.UNKNOWN
     }

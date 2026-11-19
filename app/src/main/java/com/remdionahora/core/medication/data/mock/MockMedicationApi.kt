@@ -3,18 +3,37 @@ package com.remdionahora.core.medication.data.mock
 import com.remdionahora.core.demo.DemoNetworkSimulator
 import com.remdionahora.core.medication.data.MedicationDataSource
 import com.remdionahora.core.medication.data.dto.ListMedicationsResponseDto
+import com.remdionahora.core.medication.data.dto.MedicationDto
+import com.remdionahora.core.medication.domain.MedicationError
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * In-process medication API for the demo environment.
- */
 @Singleton
 class MockMedicationApi @Inject constructor(
     private val networkSimulator: DemoNetworkSimulator,
 ) : MedicationDataSource {
+    private val stock = ConcurrentHashMap<String, Int>().apply {
+        MedicationSeed.medications.forEach { put(it.id, it.remainingDoses) }
+    }
+
     override suspend fun listMedications(): ListMedicationsResponseDto =
         networkSimulator.run {
-            ListMedicationsResponseDto(medications = MedicationSeed.medications)
+            ListMedicationsResponseDto(medications = currentMedications())
+        }
+
+    override suspend fun markDoseTaken(medicationId: String): MedicationDto =
+        networkSimulator.run {
+            val current = currentMedications().firstOrNull { it.id == medicationId }
+                ?: throw MedicationError.NotFound()
+            val remaining = stock[medicationId] ?: current.remainingDoses
+            if (remaining <= 0) throw MedicationError.OutOfStock()
+            stock[medicationId] = remaining - 1
+            current.copy(remainingDoses = remaining - 1)
+        }
+
+    private fun currentMedications(): List<MedicationDto> =
+        MedicationSeed.medications.map { seed ->
+            seed.copy(remainingDoses = stock[seed.id] ?: seed.remainingDoses)
         }
 }

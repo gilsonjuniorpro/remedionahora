@@ -14,7 +14,18 @@ class MedicationRepositoryImpl @Inject constructor(
     override suspend fun listMedications(): Result<List<MedicationSummary>> =
         runCatching {
             dataSource.listMedications().medications.map { it.toDomain() }
-        }.recoverCatching { error ->
-            throw MedicationError.Unavailable(error.message ?: "Medication catalog unavailable")
+        }.mapFailure()
+
+    override suspend fun markDoseTaken(medicationId: String): Result<MedicationSummary> =
+        runCatching {
+            dataSource.markDoseTaken(medicationId).toDomain()
+        }.mapFailure()
+
+    private fun <T> Result<T>.mapFailure(): Result<T> =
+        recoverCatching { error ->
+            throw when (error) {
+                is MedicationError -> error
+                else -> MedicationError.Unavailable(error.message ?: "Medication catalog unavailable")
+            }
         }
 }

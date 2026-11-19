@@ -4,8 +4,7 @@
 
 Application ID: `com.remdionahora`
 
-> **Phase 1 (today):** demo shell with profile selection and session restore.  
-> **Phase 1 (next):** medication catalog, dose schedule, stock alerts, caregiver dependents.  
+> **Phase 1 (today):** Paciente medication list with doses/stock filters, Cuidador dependents, demo reset and network controls.  
 > **Phase 2 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
@@ -14,8 +13,8 @@ Application ID: `com.remdionahora`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Paciente** | Demo hub placeholder after profile selection | Medication list, schedules, taken doses, low stock |
-| **Cuidador** | Demo hub placeholder after profile selection | Dependents, remote dose confirmation, late alerts |
+| **Paciente** | Medication list, next dose, mark taken, low-stock filter | Remote reminders / push |
+| **Cuidador** | Dependents list with pending-dose filter | Remote dose confirmation |
 
 The last selected demo profile is persisted with **DataStore** on device.
 
@@ -27,7 +26,9 @@ The last selected demo profile is persisted with **DataStore** on device.
 app/
   feature/          # UI + ViewModels by role (patient, caregiver, profile selection)
   core/
-    demo/           # Demo profile session (DataStore)
+    demo/           # Demo session, reset, network simulator
+    medication/     # Patient medication catalog (mock API)
+    caregiver/      # Caregiver dependents catalog (mock API)
     di/             # Hilt modules
     navigation/     # Typed Compose Navigation routes
     ui/             # Shared demo hub scaffold
@@ -91,14 +92,15 @@ quality sections match what landed on `main`.
 
 ## Roadmap
 
-### Phase 1 — demo shell (in review)
+### Phase 1 — offline demo loop
 
 - [x] Hilt application + typed navigation
 - [x] Paciente / Cuidador profile selection with DataStore restore
-- [ ] Medication mock catalog + patient list
-- [ ] Dose schedule + mark as taken
-- [ ] Caregiver dependents + late alerts
-- [ ] Demo reset + controllable latency/failures
+- [x] Medication mock catalog + patient list
+- [x] Dose schedule labels + mark as taken
+- [x] Low-stock filter
+- [x] Caregiver dependents + pending filter
+- [x] Demo reset + controllable latency/failures
 
 ### Phase 2 — real API
 

@@ -2,6 +2,7 @@ package com.remdionahora.core.demo.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.google.common.truth.Truth.assertThat
+import com.remdionahora.core.caregiver.data.CaregiverRepositoryImpl
 import com.remdionahora.core.caregiver.data.mock.MockCaregiverApi
 import com.remdionahora.core.demo.DemoNetworkSimulator
 import com.remdionahora.core.demo.domain.DemoProfile
@@ -41,5 +42,31 @@ class DemoResetTest {
         assertThat(session.activeProfile.first()).isNull()
         val restored = meds.listMedications().getOrThrow().first { it.id == "med_omeprazole" }.remainingDoses
         assertThat(restored).isGreaterThan(afterMark)
+    }
+
+    @Test
+    fun resetDemo_restoresCaregiverPendingDoses() = runTest {
+        val dataStore = PreferenceDataStoreFactory.create(
+            scope = backgroundScope,
+            produceFile = { temporaryFolder.newFile("demo_pending_${System.nanoTime()}.preferences_pb") },
+        )
+        val simulator = DemoNetworkSimulator().apply { latencyMillis = 0 }
+        val medicationApi = MockMedicationApi(simulator)
+        val caregiverApi = MockCaregiverApi(simulator)
+        val session = DemoSessionRepositoryImpl(
+            DemoSessionPreferencesDataSource(dataStore),
+            medicationApi,
+            caregiverApi,
+        )
+        val caregivers = CaregiverRepositoryImpl(caregiverApi)
+        val before = caregivers.listDependents().getOrThrow().first { it.id == "dep_maria" }.pendingDoses
+        caregivers.confirmRemoteDose("dep_maria")
+        val afterConfirm = caregivers.listDependents().getOrThrow().first { it.id == "dep_maria" }.pendingDoses
+
+        session.resetDemo()
+
+        val restored = caregivers.listDependents().getOrThrow().first { it.id == "dep_maria" }.pendingDoses
+        assertThat(afterConfirm).isEqualTo(before - 1)
+        assertThat(restored).isEqualTo(before)
     }
 }

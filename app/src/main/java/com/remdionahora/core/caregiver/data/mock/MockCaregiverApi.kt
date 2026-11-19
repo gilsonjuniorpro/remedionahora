@@ -1,8 +1,11 @@
 package com.remdionahora.core.caregiver.data.mock
 
 import com.remdionahora.core.caregiver.data.CaregiverDataSource
+import com.remdionahora.core.caregiver.data.dto.DependentDto
 import com.remdionahora.core.caregiver.data.dto.ListDependentsResponseDto
+import com.remdionahora.core.caregiver.domain.CaregiverError
 import com.remdionahora.core.demo.DemoNetworkSimulator
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -10,8 +13,32 @@ import javax.inject.Singleton
 class MockCaregiverApi @Inject constructor(
     private val networkSimulator: DemoNetworkSimulator,
 ) : CaregiverDataSource {
+    private val pending = ConcurrentHashMap<String, Int>().apply {
+        CaregiverSeed.dependents.forEach { put(it.id, it.pendingDoses) }
+    }
+
     override suspend fun listDependents(): ListDependentsResponseDto =
         networkSimulator.run {
-            ListDependentsResponseDto(dependents = CaregiverSeed.dependents)
+            ListDependentsResponseDto(dependents = currentDependents())
+        }
+
+    override suspend fun confirmRemoteDose(dependentId: String): DependentDto =
+        networkSimulator.run {
+            val current = currentDependents().firstOrNull { it.id == dependentId }
+                ?: throw CaregiverError.NotFound()
+            val remaining = pending[dependentId] ?: current.pendingDoses
+            if (remaining <= 0) throw CaregiverError.NoPendingDoses()
+            pending[dependentId] = remaining - 1
+            current.copy(pendingDoses = remaining - 1)
+        }
+
+    fun resetPendingDoses() {
+        pending.clear()
+        CaregiverSeed.dependents.forEach { pending[it.id] = it.pendingDoses }
+    }
+
+    private fun currentDependents(): List<DependentDto> =
+        CaregiverSeed.dependents.map { seed ->
+            seed.copy(pendingDoses = pending[seed.id] ?: seed.pendingDoses)
         }
 }

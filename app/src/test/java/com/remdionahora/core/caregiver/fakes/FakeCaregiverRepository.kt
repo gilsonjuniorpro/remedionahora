@@ -4,7 +4,32 @@ import com.remdionahora.core.caregiver.domain.CaregiverRepository
 import com.remdionahora.core.caregiver.domain.DependentSummary
 
 class FakeCaregiverRepository(
-    private val result: Result<List<DependentSummary>> = Result.success(emptyList()),
+    private var result: Result<List<DependentSummary>> = Result.success(emptyList()),
+    private var confirmResult: Result<DependentSummary> = Result.failure(IllegalStateException("unset")),
 ) : CaregiverRepository {
-    override suspend fun listDependents() = result
+    var listCalls: Int = 0
+        private set
+    var confirmCalls: Int = 0
+        private set
+    var lastConfirmedId: String? = null
+        private set
+
+    fun setResult(value: Result<List<DependentSummary>>) {
+        result = value
+    }
+
+    fun setConfirmResult(value: Result<DependentSummary>) {
+        confirmResult = value
+    }
+
+    override suspend fun listDependents(): Result<List<DependentSummary>> {
+        listCalls += 1
+        return result
+    }
+
+    override suspend fun confirmRemoteDose(dependentId: String): Result<DependentSummary> {
+        confirmCalls += 1
+        lastConfirmedId = dependentId
+        return confirmResult
+    }
 }

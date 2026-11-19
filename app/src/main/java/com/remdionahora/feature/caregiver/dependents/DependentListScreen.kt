@@ -37,6 +37,7 @@ fun DependentListRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onTogglePendingFilter = viewModel::onTogglePendingFilter,
+        onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -47,6 +48,7 @@ fun DependentListScreen(
     uiState: DependentListUiState,
     onRetry: () -> Unit,
     onTogglePendingFilter: () -> Unit,
+    onConfirmRemoteDose: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -91,7 +93,12 @@ fun DependentListScreen(
                     contentPadding = PaddingValues(bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    items(uiState.content.visibleDependents, key = { it.id }) { DependentRow(it) }
+                    items(uiState.content.visibleDependents, key = { it.id }) { dependent ->
+                        DependentRow(
+                            dependent = dependent,
+                            onConfirmRemoteDose = onConfirmRemoteDose,
+                        )
+                    }
                 }
             }
         }
@@ -99,14 +106,20 @@ fun DependentListScreen(
 }
 
 @Composable
-private fun DependentRow(dependent: DependentSummary) {
+private fun DependentRow(
+    dependent: DependentSummary,
+    onConfirmRemoteDose: (String) -> Unit,
+) {
     val a11y = stringResource(
         R.string.caregiver_dependent_row_a11y,
         dependent.displayName,
         dependent.relationshipLabel,
         dependent.pendingDoses,
     )
-    Column(modifier = Modifier.fillMaxWidth().semantics { contentDescription = a11y }) {
+    Column(
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = a11y },
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         Text(dependent.displayName, style = MaterialTheme.typography.titleMedium)
         Text(
             "${dependent.relationshipLabel} · " +
@@ -115,5 +128,12 @@ private fun DependentRow(dependent: DependentSummary) {
             color = if (dependent.pendingDoses > 0) MaterialTheme.colorScheme.error
             else MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Button(
+            onClick = { onConfirmRemoteDose(dependent.id) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = dependent.pendingDoses > 0,
+        ) {
+            Text(stringResource(R.string.action_confirm_remote_dose))
+        }
     }
 }

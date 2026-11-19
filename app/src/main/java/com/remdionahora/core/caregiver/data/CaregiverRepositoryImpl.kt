@@ -1,5 +1,6 @@
 package com.remdionahora.core.caregiver.data
 
+import com.remdionahora.core.caregiver.data.dto.DependentDto
 import com.remdionahora.core.caregiver.domain.CaregiverError
 import com.remdionahora.core.caregiver.domain.CaregiverRepository
 import com.remdionahora.core.caregiver.domain.DependentSummary
@@ -12,10 +13,22 @@ class CaregiverRepositoryImpl @Inject constructor(
 ) : CaregiverRepository {
     override suspend fun listDependents(): Result<List<DependentSummary>> =
         runCatching {
-            dataSource.listDependents().dependents.map {
-                DependentSummary(it.id, it.displayName, it.relationshipLabel, it.pendingDoses)
+            dataSource.listDependents().dependents.map { it.toDomain() }
+        }.mapFailure()
+
+    override suspend fun confirmRemoteDose(dependentId: String): Result<DependentSummary> =
+        runCatching {
+            dataSource.confirmRemoteDose(dependentId).toDomain()
+        }.mapFailure()
+
+    private fun DependentDto.toDomain(): DependentSummary =
+        DependentSummary(id, displayName, relationshipLabel, pendingDoses)
+
+    private fun <T> Result<T>.mapFailure(): Result<T> =
+        recoverCatching { error ->
+            throw when (error) {
+                is CaregiverError -> error
+                else -> CaregiverError.Unavailable(error.message ?: "Caregiver catalog unavailable")
             }
-        }.recoverCatching { error ->
-            throw CaregiverError.Unavailable(error.message ?: "Caregiver catalog unavailable")
         }
 }

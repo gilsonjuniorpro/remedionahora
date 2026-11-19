@@ -2,6 +2,7 @@ package com.remdionahora.core.demo.data
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.google.common.truth.Truth.assertThat
+import com.remdionahora.core.caregiver.data.mock.MockCaregiverApi
 import com.remdionahora.core.demo.DemoNetworkSimulator
 import com.remdionahora.core.demo.domain.DemoProfile
 import com.remdionahora.core.medication.data.MedicationRepositoryImpl
@@ -23,7 +24,12 @@ class DemoResetTest {
         )
         val simulator = DemoNetworkSimulator().apply { latencyMillis = 0 }
         val api = MockMedicationApi(simulator)
-        val session = DemoSessionRepositoryImpl(DemoSessionPreferencesDataSource(dataStore), api)
+        val caregiverApi = MockCaregiverApi(simulator)
+        val session = DemoSessionRepositoryImpl(
+            DemoSessionPreferencesDataSource(dataStore),
+            api,
+            caregiverApi,
+        )
         val meds = MedicationRepositoryImpl(api)
 
         session.selectProfile(DemoProfile.PATIENT)

@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import com.google.common.truth.Truth.assertThat
+import com.remdionahora.core.caregiver.data.mock.MockCaregiverApi
 import com.remdionahora.core.demo.DemoNetworkSimulator
 import com.remdionahora.core.demo.domain.DemoProfile
 import com.remdionahora.core.medication.data.mock.MockMedicationApi
@@ -62,6 +63,7 @@ class DemoSessionRepositoryImplTest {
         return DemoSessionRepositoryImpl(
             dataSource = DemoSessionPreferencesDataSource(dataStore),
             medicationApi = MockMedicationApi(simulator),
+            caregiverApi = MockCaregiverApi(simulator),
         )
     }
 }

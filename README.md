@@ -4,7 +4,7 @@
 
 Application ID: `com.remdionahora`
 
-> **Phase 1 (today):** Paciente medication list with doses/stock filters, Cuidador dependents, demo reset and network controls.  
+> **Phase 1 (today):** Paciente medication list with doses/stock filters, Cuidador dependents with remote dose confirmation, demo reset, network controls, and GitHub Actions CI.  
 > **Phase 2 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
@@ -14,7 +14,7 @@ Application ID: `com.remdionahora`
 | Role | Available now | Coming next |
 |------|---------------|-------------|
 | **Paciente** | Medication list, next dose, mark taken, low-stock filter | Remote reminders / push |
-| **Cuidador** | Dependents list with pending-dose filter | Remote dose confirmation |
+| **Cuidador** | Dependents list, pending filter, remote dose confirmation | Push / multi-device sync |
 
 The last selected demo profile is persisted with **DataStore** on device.
 
@@ -107,6 +107,7 @@ quality sections match what landed on `main`.
 - [x] Caregiver dependents + pending filter
 - [x] Demo reset + controllable latency/failures
 - [x] GitHub Actions CI (assemble + unit tests + lint)
+- [x] Caregiver remote dose confirmation
 
 ### Phase 2 — real API
 

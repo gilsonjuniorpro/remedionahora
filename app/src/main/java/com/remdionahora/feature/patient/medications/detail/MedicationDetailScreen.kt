@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -32,6 +33,7 @@ fun MedicationDetailRoute(
     MedicationDetailScreen(
         uiState = uiState,
         onRetry = viewModel::refresh,
+        onDoseTaken = viewModel::onDoseTaken,
         onBack = onBack,
         modifier = modifier,
     )
@@ -41,6 +43,7 @@ fun MedicationDetailRoute(
 fun MedicationDetailScreen(
     uiState: MedicationDetailUiState,
     onRetry: () -> Unit,
+    onDoseTaken: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -108,6 +111,13 @@ fun MedicationDetailScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                }
+                Button(
+                    onClick = onDoseTaken,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = med.remainingDoses > 0,
+                ) {
+                    Text(stringResource(R.string.action_mark_dose_taken))
                 }
             }
         }

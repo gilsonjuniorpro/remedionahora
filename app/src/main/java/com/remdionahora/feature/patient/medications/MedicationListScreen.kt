@@ -148,6 +148,14 @@ fun MedicationListScreen(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Text(
+                    text = stringResource(
+                        R.string.patient_total_remaining_doses,
+                        uiState.content.totalRemainingDoses,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 uiState.content.statusMessage?.let { key ->
                     val message = when (key) {
                         "dose_taken" -> stringResource(R.string.patient_status_dose_taken)

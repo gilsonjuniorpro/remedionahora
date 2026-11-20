@@ -72,5 +72,23 @@ class FakeMedicationRepository(
         return skipResult
     }
 
-    override suspend fun listDoseEvents(): Result<List<DoseEvent>> = Result.success(emptyList())
+    var clearDoseEventsCalls: Int = 0
+        private set
+    private var doseEvents: List<DoseEvent> = emptyList()
+    private var clearDoseEventsResult: Result<Unit> = Result.success(Unit)
+
+    fun setDoseEvents(value: List<DoseEvent>) {
+        doseEvents = value
+    }
+
+    fun setClearDoseEventsResult(value: Result<Unit>) {
+        clearDoseEventsResult = value
+    }
+
+    override suspend fun listDoseEvents(): Result<List<DoseEvent>> = Result.success(doseEvents)
+
+    override suspend fun clearDoseEvents(): Result<Unit> {
+        clearDoseEventsCalls += 1
+        return clearDoseEventsResult.onSuccess { doseEvents = emptyList() }
+    }
 }

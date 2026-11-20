@@ -44,6 +44,11 @@ class MedicationRepositoryImpl @Inject constructor(
             }
         }.mapFailure()
 
+    override suspend fun clearDoseEvents(): Result<Unit> =
+        runCatching {
+            dataSource.clearDoseEvents()
+        }.mapFailure()
+
     private fun <T> Result<T>.mapFailure(): Result<T> =
         recoverCatching { error ->
             throw when (error) {

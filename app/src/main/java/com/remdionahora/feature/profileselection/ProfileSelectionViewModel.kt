@@ -57,13 +57,8 @@ class ProfileSelectionViewModel @Inject constructor(
         _uiState.update { it.copy(forceFailure = networkSimulator.forceFailure) }
     }
 
-    fun onToggleHighLatency() {
-        networkSimulator.latencyMillis =
-            if (networkSimulator.latencyMillis >= 2_000L) {
-                DemoNetworkSimulator.DEFAULT_LATENCY_MILLIS
-            } else {
-                2_000L
-            }
+    fun onCycleLatencyPreset() {
+        networkSimulator.cycleLatencyPreset()
         _uiState.update { it.copy(latencyMillis = networkSimulator.latencyMillis) }
     }
 }

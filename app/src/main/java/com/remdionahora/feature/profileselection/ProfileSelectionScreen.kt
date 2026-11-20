@@ -43,7 +43,7 @@ fun ProfileSelectionRoute(
         },
         onResetDemo = viewModel::onResetDemo,
         onToggleForceFailure = viewModel::onToggleForceFailure,
-        onToggleHighLatency = viewModel::onToggleHighLatency,
+        onCycleLatencyPreset = viewModel::onCycleLatencyPreset,
         onOpenAbout = onOpenAbout,
     )
 }
@@ -54,7 +54,7 @@ fun ProfileSelectionScreen(
     onProfileClick: (DemoProfile) -> Unit,
     onResetDemo: () -> Unit,
     onToggleForceFailure: () -> Unit,
-    onToggleHighLatency: () -> Unit,
+    onCycleLatencyPreset: () -> Unit,
     onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -105,12 +105,12 @@ fun ProfileSelectionScreen(
             )
         }
         OutlinedButton(
-            onClick = onToggleHighLatency,
+            onClick = onCycleLatencyPreset,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = stringResource(
-                    R.string.action_toggle_latency,
+                    R.string.action_cycle_latency_preset,
                     uiState.latencyMillis.toInt(),
                 ),
             )

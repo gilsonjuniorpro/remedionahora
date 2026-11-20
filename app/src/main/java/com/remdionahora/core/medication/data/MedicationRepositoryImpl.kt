@@ -1,6 +1,7 @@
 package com.remdionahora.core.medication.data
 
 import com.remdionahora.core.medication.data.mapper.toDomain
+import com.remdionahora.core.medication.domain.DoseEvent
 import com.remdionahora.core.medication.domain.MedicationError
 import com.remdionahora.core.medication.domain.MedicationRepository
 import com.remdionahora.core.medication.domain.MedicationSummary
@@ -29,6 +30,13 @@ class MedicationRepositoryImpl @Inject constructor(
     override suspend fun skipDose(medicationId: String): Result<MedicationSummary> =
         runCatching {
             dataSource.skipDose(medicationId).toDomain()
+        }.mapFailure()
+
+    override suspend fun listDoseEvents(): Result<List<DoseEvent>> =
+        runCatching {
+            dataSource.listDoseEvents().map {
+                DoseEvent(it.medicationId, it.medicationName, it.actionLabel)
+            }
         }.mapFailure()
 
     private fun <T> Result<T>.mapFailure(): Result<T> =

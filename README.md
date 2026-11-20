@@ -137,6 +137,7 @@ quality sections match what landed on `main`.
 - [x] Caregiver dependent name search
 - [x] Patient skip/defer dose
 - [x] About demo screen
+- [x] Patient dose event history
 
 ### Phase 2 — real API
 

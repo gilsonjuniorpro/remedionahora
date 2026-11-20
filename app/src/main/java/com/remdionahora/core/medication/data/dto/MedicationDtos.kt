@@ -13,3 +13,9 @@ data class MedicationDto(
     val scheduleLabels: List<String>,
     val lastTakenLabel: String? = null,
 )
+
+data class DoseEventDto(
+    val medicationId: String,
+    val medicationName: String,
+    val actionLabel: String,
+)

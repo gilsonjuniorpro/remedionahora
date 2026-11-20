@@ -12,4 +12,6 @@ interface MedicationRepository {
     suspend fun refillStock(medicationId: String): Result<MedicationSummary>
 
     suspend fun skipDose(medicationId: String): Result<MedicationSummary>
+
+    suspend fun listDoseEvents(): Result<List<DoseEvent>>
 }

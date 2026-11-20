@@ -2,6 +2,7 @@ package com.remdionahora.core.medication.data.mock
 
 import com.remdionahora.core.demo.DemoNetworkSimulator
 import com.remdionahora.core.medication.data.MedicationDataSource
+import com.remdionahora.core.medication.data.dto.DoseEventDto
 import com.remdionahora.core.medication.data.dto.ListMedicationsResponseDto
 import com.remdionahora.core.medication.data.dto.MedicationDto
 import com.remdionahora.core.medication.domain.MedicationError
@@ -17,6 +18,7 @@ class MockMedicationApi @Inject constructor(
         MedicationSeed.medications.forEach { put(it.id, it.remainingDoses) }
     }
     private val lastTaken = ConcurrentHashMap<String, String>()
+    private val events = mutableListOf<DoseEventDto>()
 
     override suspend fun listMedications(): ListMedicationsResponseDto =
         networkSimulator.run {
@@ -31,6 +33,7 @@ class MockMedicationApi @Inject constructor(
             if (remaining <= 0) throw MedicationError.OutOfStock()
             stock[medicationId] = remaining - 1
             lastTaken[medicationId] = DEMO_LAST_TAKEN_LABEL
+            events.add(0, DoseEventDto(medicationId, current.name, DEMO_LAST_TAKEN_LABEL))
             current.copy(
                 remainingDoses = remaining - 1,
                 lastTakenLabel = DEMO_LAST_TAKEN_LABEL,
@@ -50,12 +53,17 @@ class MockMedicationApi @Inject constructor(
             val current = currentMedications().firstOrNull { it.id == medicationId }
                 ?: throw MedicationError.NotFound()
             lastTaken[medicationId] = DEMO_SKIPPED_LABEL
+            events.add(0, DoseEventDto(medicationId, current.name, DEMO_SKIPPED_LABEL))
             current.copy(lastTakenLabel = DEMO_SKIPPED_LABEL)
         }
+
+    override suspend fun listDoseEvents(): List<DoseEventDto> =
+        networkSimulator.run { events.toList() }
 
     fun resetStock() {
         stock.clear()
         lastTaken.clear()
+        events.clear()
         MedicationSeed.medications.forEach { stock[it.id] = it.remainingDoses }
     }
 

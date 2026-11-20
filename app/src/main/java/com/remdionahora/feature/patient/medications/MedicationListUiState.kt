@@ -1,5 +1,6 @@
 package com.remdionahora.feature.patient.medications
 
+import com.remdionahora.core.medication.domain.DoseEvent
 import com.remdionahora.core.medication.domain.MedicationSummary
 
 enum class MedicationSortOrder {
@@ -13,6 +14,7 @@ data class MedicationListContent(
     val showOnlyLowStock: Boolean = false,
     val searchQuery: String = "",
     val sortOrder: MedicationSortOrder = MedicationSortOrder.NAME,
+    val doseEvents: List<DoseEvent> = emptyList(),
 ) {
     val visibleMedications: List<MedicationSummary>
         get() {

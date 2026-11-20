@@ -24,6 +24,7 @@
     <string name="patient_medication_row_a11y">%1$s, %2$s, restam %3$d doses</string>
     <string name="action_retry">Tentar de novo</string>
     <string name="patient_medication_next_dose">Próxima dose: %1$s</string>
+    <string name="patient_medication_last_taken">Última dose: %1$s</string>
     <string name="action_mark_dose_taken">Marcar dose tomada</string>
     <string name="action_refill_stock">Reabastecer estoque</string>
     <string name="action_show_low_stock_only">Mostrar só estoque baixo</string>

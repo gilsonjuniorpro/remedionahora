@@ -11,4 +11,5 @@ data class MedicationDto(
     val remainingDoses: Int,
     val lowStockThreshold: Int,
     val scheduleLabels: List<String>,
+    val lastTakenLabel: String? = null,
 )

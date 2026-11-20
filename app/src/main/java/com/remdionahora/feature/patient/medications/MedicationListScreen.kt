@@ -232,6 +232,13 @@ private fun MedicationRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        medication.lastTakenLabel?.let { lastTaken ->
+            Text(
+                text = stringResource(R.string.patient_medication_last_taken, lastTaken),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Button(
             onClick = { onDoseTaken(medication.id) },
             modifier = Modifier.fillMaxWidth(),

@@ -86,6 +86,15 @@ fun MedicationDetailScreen(
             }
             is MedicationDetailUiState.Ready -> {
                 val med = uiState.medication
+                uiState.statusMessage?.let { key ->
+                    val message = when (key) {
+                        "dose_taken" -> stringResource(R.string.patient_status_dose_taken)
+                        "refilled" -> stringResource(R.string.patient_status_refilled)
+                        "skipped" -> stringResource(R.string.patient_status_skipped)
+                        else -> key
+                    }
+                    DemoStatusMessage(message = message)
+                }
                 Text(med.name, style = MaterialTheme.typography.titleLarge)
                 Text(med.dosageLabel, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                 Text(

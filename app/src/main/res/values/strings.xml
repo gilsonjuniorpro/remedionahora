@@ -67,6 +67,8 @@
     <string name="action_sort_dependents_by_name">Ordenar: nome</string>
     <string name="action_sort_dependents_by_pending_desc">Ordenar: mais pendências</string>
     <string name="action_sort_dependents_by_pending_asc">Ordenar: menos pendências</string>
+    <string name="action_filter_relationship_all">Parentesco: todos</string>
+    <string name="action_filter_relationship">Parentesco: %1$s</string>
     <string name="action_show_pending_only">Mostrar só pendentes</string>
     <string name="action_show_all_dependents">Mostrar todos os dependentes</string>
     <string name="action_confirm_remote_dose">Confirmar dose remota</string>

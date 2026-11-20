@@ -45,6 +45,7 @@ fun DependentListRoute(
         onConfirmAllPending = viewModel::onConfirmAllPending,
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onCycleSortOrder = viewModel::onCycleSortOrder,
+        onCycleRelationshipFilter = viewModel::onCycleRelationshipFilter,
         onSaveNote = viewModel::onSaveNote,
         onClearNote = viewModel::onClearNote,
         onOpenDependent = onOpenDependent,
@@ -62,6 +63,7 @@ fun DependentListScreen(
     onConfirmAllPending: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onCycleSortOrder: () -> Unit,
+    onCycleRelationshipFilter: () -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
     onOpenDependent: (String) -> Unit,
@@ -147,6 +149,16 @@ fun DependentListScreen(
                             DependentSortOrder.PENDING_ASC ->
                                 stringResource(R.string.action_sort_dependents_by_pending_asc)
                         },
+                    )
+                }
+                OutlinedButton(
+                    onClick = onCycleRelationshipFilter,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = uiState.content.relationshipFilter?.let {
+                            stringResource(R.string.action_filter_relationship, it)
+                        } ?: stringResource(R.string.action_filter_relationship_all),
                     )
                 }
                 OutlinedButton(

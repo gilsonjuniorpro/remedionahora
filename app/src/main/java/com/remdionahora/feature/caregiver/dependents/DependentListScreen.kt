@@ -114,6 +114,14 @@ fun DependentListScreen(
             is DependentListUiState.Success -> {
                 Text(
                     text = stringResource(
+                        R.string.caregiver_total_dependent_count,
+                        uiState.content.totalDependentCount,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(
                         R.string.caregiver_total_pending,
                         uiState.content.totalPendingDoses,
                     ),

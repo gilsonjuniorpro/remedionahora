@@ -59,6 +59,7 @@
     <string name="caregiver_dependents_filter_empty">Nenhum dependente com dose pendente neste filtro.</string>
     <string name="caregiver_dependents_search_label">Buscar dependente</string>
     <string name="caregiver_dependents_search_empty">Nenhum dependente corresponde à busca.</string>
+    <string name="caregiver_total_dependent_count">Total de dependentes: %1$d</string>
     <string name="caregiver_total_pending">Total de doses pendentes: %1$d</string>
     <string name="caregiver_zero_pending_count">Dependentes sem pendência: %1$d</string>
     <string name="caregiver_notes_count">Dependentes com nota: %1$d</string>

@@ -4,7 +4,7 @@
 
 Application ID: `com.remdionahora`
 
-> **Phase 1 (today):** Paciente medication list with doses/stock filters, Cuidador dependents with remote dose confirmation, demo reset, network controls, and GitHub Actions CI.  
+> **Phase 1 (today):** Full offline demo loop — Paciente (search/sort/refill/skip/history/status) + Cuidador (search/notes/confirm-all/pending total) + reset/network/CI/About.
 > **Phase 2 (later):** swap mock repositories for a real API without rewriting the UI loop.
 
 ---
@@ -147,6 +147,8 @@ quality sections match what landed on `main`.
 - [x] Caregiver pending total summary
 - [x] Patient low-stock count banner
 - [x] Stacked PR helper script
+
+- [x] Phase 1 demo polish complete
 
 ### Phase 2 — real API
 

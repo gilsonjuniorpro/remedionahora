@@ -241,7 +241,7 @@ fun MedicationListScreen(
                         contentPadding = PaddingValues(bottom = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        if (uiState.content.doseEvents.isNotEmpty()) {
+                        if (uiState.content.visibleDoseEvents.isNotEmpty()) {
                             item(key = "dose_history_header") {
                                 Text(
                                     text = stringResource(R.string.patient_dose_history_title),
@@ -256,7 +256,7 @@ fun MedicationListScreen(
                                     Text(text = stringResource(R.string.action_clear_dose_history))
                                 }
                             }
-                            items(uiState.content.doseEvents.take(5), key = { "evt-${it.medicationId}-${it.actionLabel}-${it.medicationName}" }) { event ->
+                            items(uiState.content.visibleDoseEvents.take(5), key = { "evt-${it.medicationId}-${it.actionLabel}-${it.medicationName}" }) { event ->
                                 Text(
                                     text = stringResource(
                                         R.string.patient_dose_history_row,

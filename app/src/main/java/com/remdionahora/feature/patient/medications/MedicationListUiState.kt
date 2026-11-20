@@ -36,6 +36,13 @@ data class MedicationListContent(
             }
         }
 
+
+    val visibleDoseEvents: List<DoseEvent>
+        get() = doseEvents.filter {
+            searchQuery.isBlank() ||
+                it.medicationName.contains(searchQuery.trim(), ignoreCase = true)
+        }
+
     val isFilteredEmpty: Boolean
         get() = medications.isNotEmpty() && visibleMedications.isEmpty()
 

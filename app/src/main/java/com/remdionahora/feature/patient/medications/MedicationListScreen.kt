@@ -83,6 +83,12 @@ fun MedicationListScreen(
         ) {
             Text(text = stringResource(R.string.action_switch_demo_profile))
         }
+        OutlinedButton(
+            onClick = onRetry,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_refresh_list))
+        }
 
         when (uiState) {
             MedicationListUiState.Loading -> {

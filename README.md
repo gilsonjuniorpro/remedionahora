@@ -133,6 +133,7 @@ quality sections match what landed on `main`.
 - [x] Patient medication stock refill
 - [x] Caregiver confirm-all pending doses
 - [x] Patient last-taken dose label after mark
+- [x] Manual list refresh action
 
 ### Phase 2 — real API
 

@@ -31,7 +31,7 @@ class MedicationListViewModel @Inject constructor(
         refresh()
     }
 
-    fun refresh() {
+    fun refresh(statusMessage: String? = null) {
         viewModelScope.launch {
             _uiState.value = MedicationListUiState.Loading
             val result = medicationRepository.listMedications()
@@ -41,7 +41,7 @@ class MedicationListViewModel @Inject constructor(
                 onSuccess = { medications ->
                     cached = medications
                     if (medications.isEmpty()) MedicationListUiState.Empty
-                    else MedicationListUiState.Success(currentContent(medications))
+                    else MedicationListUiState.Success(currentContent(medications, statusMessage))
                 },
                 onFailure = { error ->
                     MedicationListUiState.Error(reason = error.toReason(), canRetry = true)
@@ -72,7 +72,7 @@ class MedicationListViewModel @Inject constructor(
     fun onDoseTaken(medicationId: String) {
         viewModelScope.launch {
             val result = medicationRepository.markDoseTaken(medicationId)
-            result.onSuccess { refresh() }
+            result.onSuccess { refresh(statusMessage = STATUS_DOSE_TAKEN) }
                 .onFailure { error ->
                     _uiState.value = MedicationListUiState.Error(
                         reason = error.toReason(),
@@ -85,7 +85,7 @@ class MedicationListViewModel @Inject constructor(
     fun onRefillStock(medicationId: String) {
         viewModelScope.launch {
             medicationRepository.refillStock(medicationId)
-                .onSuccess { refresh() }
+                .onSuccess { refresh(statusMessage = STATUS_REFILLED) }
                 .onFailure { error ->
                     _uiState.value = MedicationListUiState.Error(
                         reason = error.toReason(),
@@ -98,7 +98,7 @@ class MedicationListViewModel @Inject constructor(
     fun onSkipDose(medicationId: String) {
         viewModelScope.launch {
             medicationRepository.skipDose(medicationId)
-                .onSuccess { refresh() }
+                .onSuccess { refresh(statusMessage = STATUS_SKIPPED) }
                 .onFailure { error ->
                     _uiState.value = MedicationListUiState.Error(
                         reason = error.toReason(),
@@ -124,14 +124,24 @@ class MedicationListViewModel @Inject constructor(
         }
     }
 
-    private fun currentContent(medications: List<MedicationSummary>): MedicationListContent =
+    private fun currentContent(
+        medications: List<MedicationSummary>,
+        statusMessage: String? = null,
+    ): MedicationListContent =
         MedicationListContent(
             medications = medications,
             showOnlyLowStock = showOnlyLowStock,
             searchQuery = searchQuery,
             sortOrder = sortOrder,
             doseEvents = cachedEvents,
+            statusMessage = statusMessage,
         )
+
+    private companion object {
+        const val STATUS_DOSE_TAKEN = "dose_taken"
+        const val STATUS_REFILLED = "refilled"
+        const val STATUS_SKIPPED = "skipped"
+    }
 }
 
 private fun Throwable.toReason(): MedicationListErrorReason =

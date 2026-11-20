@@ -113,6 +113,15 @@ fun MedicationListScreen(
                 )
             }
             is MedicationListUiState.Success -> {
+                uiState.content.statusMessage?.let { key ->
+                    val message = when (key) {
+                        "dose_taken" -> stringResource(R.string.patient_status_dose_taken)
+                        "refilled" -> stringResource(R.string.patient_status_refilled)
+                        "skipped" -> stringResource(R.string.patient_status_skipped)
+                        else -> key
+                    }
+                    DemoStatusMessage(message = message)
+                }
                 val searchLabel = stringResource(R.string.patient_medications_search_label)
                 OutlinedTextField(
                     value = uiState.content.searchQuery,

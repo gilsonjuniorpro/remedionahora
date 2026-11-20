@@ -37,4 +37,19 @@ class MedicationDetailViewModel @Inject constructor(
             )
         }
     }
+
+    fun onDoseTaken() {
+        viewModelScope.launch {
+            medicationRepository.markDoseTaken(medicationId)
+                .onSuccess { medication ->
+                    _uiState.value = MedicationDetailUiState.Ready(medication)
+                }
+                .onFailure { error ->
+                    _uiState.value = when (error) {
+                        is MedicationError.NotFound -> MedicationDetailUiState.NotFound
+                        else -> MedicationDetailUiState.Error(canRetry = true)
+                    }
+                }
+        }
+    }
 }

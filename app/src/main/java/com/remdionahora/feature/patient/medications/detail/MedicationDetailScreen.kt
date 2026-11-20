@@ -34,6 +34,7 @@ fun MedicationDetailRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onDoseTaken = viewModel::onDoseTaken,
+        onRefillStock = viewModel::onRefillStock,
         onBack = onBack,
         modifier = modifier,
     )
@@ -44,6 +45,7 @@ fun MedicationDetailScreen(
     uiState: MedicationDetailUiState,
     onRetry: () -> Unit,
     onDoseTaken: () -> Unit,
+    onRefillStock: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -118,6 +120,12 @@ fun MedicationDetailScreen(
                     enabled = med.remainingDoses > 0,
                 ) {
                     Text(stringResource(R.string.action_mark_dose_taken))
+                }
+                OutlinedButton(
+                    onClick = onRefillStock,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.action_refill_stock))
                 }
             }
         }

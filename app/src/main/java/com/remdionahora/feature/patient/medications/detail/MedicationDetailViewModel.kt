@@ -52,4 +52,19 @@ class MedicationDetailViewModel @Inject constructor(
                 }
         }
     }
+
+    fun onRefillStock() {
+        viewModelScope.launch {
+            medicationRepository.refillStock(medicationId)
+                .onSuccess { medication ->
+                    _uiState.value = MedicationDetailUiState.Ready(medication)
+                }
+                .onFailure { error ->
+                    _uiState.value = when (error) {
+                        is MedicationError.NotFound -> MedicationDetailUiState.NotFound
+                        else -> MedicationDetailUiState.Error(canRetry = true)
+                    }
+                }
+        }
+    }
 }

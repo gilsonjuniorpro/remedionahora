@@ -52,4 +52,38 @@ class DependentDetailViewModel @Inject constructor(
                 }
         }
     }
+
+    fun onSaveDemoNote() {
+        viewModelScope.launch {
+            caregiverRepository.updateNote(dependentId, DEMO_NOTE)
+                .onSuccess { dependent ->
+                    _uiState.value = DependentDetailUiState.Ready(dependent)
+                }
+                .onFailure { error ->
+                    _uiState.value = when (error) {
+                        is CaregiverError.NotFound -> DependentDetailUiState.NotFound
+                        else -> DependentDetailUiState.Error(canRetry = true)
+                    }
+                }
+        }
+    }
+
+    fun onClearNote() {
+        viewModelScope.launch {
+            caregiverRepository.updateNote(dependentId, "")
+                .onSuccess { dependent ->
+                    _uiState.value = DependentDetailUiState.Ready(dependent)
+                }
+                .onFailure { error ->
+                    _uiState.value = when (error) {
+                        is CaregiverError.NotFound -> DependentDetailUiState.NotFound
+                        else -> DependentDetailUiState.Error(canRetry = true)
+                    }
+                }
+        }
+    }
+
+    private companion object {
+        const val DEMO_NOTE = "Checar estoque amanhã"
+    }
 }

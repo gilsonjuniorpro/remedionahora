@@ -85,6 +85,10 @@ app/
 Pull requests and pushes to `main` run **Android CI** (GitHub Actions):
 `:app:assembleDebug`, `:app:testDebugUnitTest`, and `:app:lintDebug`.
 
+### Stacked PR helper
+
+`scripts/ship-stacked-pair.sh <feat-branch> <test-branch>` waits for CI, merges the feat PR, retargets the test PR to `main`, and merges it.
+
 ### Screenshots
 
 With a device or emulator connected (API 34+):
@@ -142,6 +146,7 @@ quality sections match what landed on `main`.
 - [x] Patient action status messages
 - [x] Caregiver pending total summary
 - [x] Patient low-stock count banner
+- [x] Stacked PR helper script
 
 ### Phase 2 — real API
 

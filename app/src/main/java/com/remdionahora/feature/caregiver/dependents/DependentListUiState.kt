@@ -7,12 +7,14 @@ data class DependentListContent(
     val showOnlyPending: Boolean = false,
     val searchQuery: String = "",
     val sortOrder: DependentSortOrder = DependentSortOrder.NAME,
+    val relationshipFilter: String? = null,
 ) {
     val visibleDependents: List<DependentSummary>
         get() {
             val filtered = dependents
                 .asSequence()
                 .filter { !showOnlyPending || it.pendingDoses > 0 }
+                .filter { relationshipFilter == null || it.relationshipLabel == relationshipFilter }
                 .filter {
                     searchQuery.isBlank() ||
                         it.displayName.contains(searchQuery.trim(), ignoreCase = true)

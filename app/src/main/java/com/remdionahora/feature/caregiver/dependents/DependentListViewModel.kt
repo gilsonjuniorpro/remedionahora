@@ -20,6 +20,7 @@ class DependentListViewModel @Inject constructor(
     private var showOnlyPending = false
     private var searchQuery = ""
     private var sortOrder: DependentSortOrder = DependentSortOrder.NAME
+    private var relationshipFilter: String? = null
     private var cached: List<DependentSummary> = emptyList()
 
     init { refresh() }
@@ -32,7 +33,7 @@ class DependentListViewModel @Inject constructor(
                     cached = dependents
                     if (dependents.isEmpty()) DependentListUiState.Empty
                     else DependentListUiState.Success(
-                        DependentListContent(dependents, showOnlyPending, searchQuery, sortOrder),
+                        DependentListContent(dependents, showOnlyPending, searchQuery, sortOrder, relationshipFilter),
                     )
                 },
                 onFailure = { DependentListUiState.Error(canRetry = true) },
@@ -59,6 +60,13 @@ class DependentListViewModel @Inject constructor(
         publishCachedSuccess()
     }
 
+    fun onCycleRelationshipFilter() {
+        val options = listOf<String?>(null) + cached.map { it.relationshipLabel }.distinct().sorted()
+        val index = options.indexOf(relationshipFilter).let { if (it < 0) 0 else it }
+        relationshipFilter = options[(index + 1) % options.size]
+        publishCachedSuccess()
+    }
+
     private fun publishCachedSuccess() {
         val current = _uiState.value
         if (current is DependentListUiState.Success) {
@@ -67,11 +75,12 @@ class DependentListViewModel @Inject constructor(
                     showOnlyPending = showOnlyPending,
                     searchQuery = searchQuery,
                     sortOrder = sortOrder,
+                    relationshipFilter = relationshipFilter,
                 ),
             )
         } else if (cached.isNotEmpty()) {
             _uiState.value = DependentListUiState.Success(
-                DependentListContent(cached, showOnlyPending, searchQuery, sortOrder),
+                DependentListContent(cached, showOnlyPending, searchQuery, sortOrder, relationshipFilter),
             )
         }
     }

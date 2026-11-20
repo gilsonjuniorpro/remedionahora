@@ -2,12 +2,11 @@ package com.remdionahora.feature.caregiver.dependents
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -75,7 +74,10 @@ fun DependentListScreen(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 24.dp),
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 24.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(stringResource(R.string.caregiver_dependents_title), style = MaterialTheme.typography.headlineMedium)
@@ -229,19 +231,14 @@ fun DependentListScreen(
                         },
                     )
                 } else {
-                    LazyColumn(
-                        contentPadding = PaddingValues(bottom = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        items(uiState.content.visibleDependents, key = { it.id }) { dependent ->
-                            DependentRow(
-                                dependent = dependent,
-                                onConfirmRemoteDose = onConfirmRemoteDose,
-                                onSaveNote = onSaveNote,
-                                onClearNote = onClearNote,
-                                onOpenDependent = onOpenDependent,
-                            )
-                        }
+                    uiState.content.visibleDependents.forEach { dependent ->
+                        DependentRow(
+                            dependent = dependent,
+                            onConfirmRemoteDose = onConfirmRemoteDose,
+                            onSaveNote = onSaveNote,
+                            onClearNote = onClearNote,
+                            onOpenDependent = onOpenDependent,
+                        )
                     }
                 }
             }
@@ -275,6 +272,12 @@ private fun DependentRow(
             color = if (dependent.pendingDoses > 0) MaterialTheme.colorScheme.error
             else MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        OutlinedButton(
+            onClick = { onOpenDependent(dependent.id) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.action_open_dependent_detail))
+        }
         if (dependent.note.isNotBlank()) {
             Text(
                 text = stringResource(R.string.caregiver_dependent_note, dependent.note),
@@ -287,12 +290,6 @@ private fun DependentRow(
             ) {
                 Text(stringResource(R.string.action_clear_demo_note))
             }
-        }
-        OutlinedButton(
-            onClick = { onOpenDependent(dependent.id) },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(stringResource(R.string.action_open_dependent_detail))
         }
         Button(
             onClick = { onConfirmRemoteDose(dependent.id) },

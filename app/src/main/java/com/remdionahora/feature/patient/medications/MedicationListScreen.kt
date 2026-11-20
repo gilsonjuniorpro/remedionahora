@@ -2,13 +2,12 @@ package com.remdionahora.feature.patient.medications
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -76,6 +75,7 @@ fun MedicationListScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 24.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
@@ -244,47 +244,37 @@ fun MedicationListScreen(
                         },
                     )
                 } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(bottom = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        if (uiState.content.visibleDoseEvents.isNotEmpty()) {
-                            item(key = "dose_history_header") {
-                                Text(
-                                    text = stringResource(R.string.patient_dose_history_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                            }
-                            item(key = "dose_history_clear") {
-                                OutlinedButton(
-                                    onClick = onClearDoseHistory,
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(text = stringResource(R.string.action_clear_dose_history))
-                                }
-                            }
-                            items(uiState.content.visibleDoseEvents.take(5), key = { "evt-${it.medicationId}-${it.actionLabel}-${it.medicationName}" }) { event ->
-                                Text(
-                                    text = stringResource(
-                                        R.string.patient_dose_history_row,
-                                        event.medicationName,
-                                        event.actionLabel,
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
+                    if (uiState.content.visibleDoseEvents.isNotEmpty()) {
+                        Text(
+                            text = stringResource(R.string.patient_dose_history_title),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        OutlinedButton(
+                            onClick = onClearDoseHistory,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(text = stringResource(R.string.action_clear_dose_history))
                         }
-                        items(uiState.content.visibleMedications, key = { it.id }) { medication ->
-                            MedicationRow(
-                                medication = medication,
-                                onOpenMedication = onOpenMedication,
-                                onDoseTaken = onDoseTaken,
-                                onRefillStock = onRefillStock,
-                                onSkipDose = onSkipDose,
+                        uiState.content.visibleDoseEvents.take(5).forEach { event ->
+                            Text(
+                                text = stringResource(
+                                    R.string.patient_dose_history_row,
+                                    event.medicationName,
+                                    event.actionLabel,
+                                ),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
+                    }
+                    uiState.content.visibleMedications.forEach { medication ->
+                        MedicationRow(
+                            medication = medication,
+                            onOpenMedication = onOpenMedication,
+                            onDoseTaken = onDoseTaken,
+                            onRefillStock = onRefillStock,
+                            onSkipDose = onSkipDose,
+                        )
                     }
                 }
             }
@@ -327,6 +317,12 @@ private fun MedicationRow(
                 color = MaterialTheme.colorScheme.primary,
             )
         }
+        OutlinedButton(
+            onClick = { onOpenMedication(medication.id) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_open_medication_detail))
+        }
         Text(
             text = stringResource(
                 R.string.patient_medication_remaining,
@@ -352,12 +348,6 @@ private fun MedicationRow(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        }
-        OutlinedButton(
-            onClick = { onOpenMedication(medication.id) },
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(text = stringResource(R.string.action_open_medication_detail))
         }
         Button(
             onClick = { onDoseTaken(medication.id) },

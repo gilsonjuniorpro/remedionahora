@@ -27,7 +27,7 @@ class MedicationDetailViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = MedicationDetailUiState.Loading
             _uiState.value = medicationRepository.getMedication(medicationId).fold(
-                onSuccess = { MedicationDetailUiState.Ready(it) },
+                onSuccess = { MedicationDetailUiState.Ready(medication = it) },
                 onFailure = { error ->
                     when (error) {
                         is MedicationError.NotFound -> MedicationDetailUiState.NotFound
@@ -42,7 +42,7 @@ class MedicationDetailViewModel @Inject constructor(
         viewModelScope.launch {
             medicationRepository.markDoseTaken(medicationId)
                 .onSuccess { medication ->
-                    _uiState.value = MedicationDetailUiState.Ready(medication)
+                    _uiState.value = MedicationDetailUiState.Ready(medication, statusMessage = "dose_taken")
                 }
                 .onFailure { error ->
                     _uiState.value = when (error) {
@@ -57,7 +57,7 @@ class MedicationDetailViewModel @Inject constructor(
         viewModelScope.launch {
             medicationRepository.refillStock(medicationId)
                 .onSuccess { medication ->
-                    _uiState.value = MedicationDetailUiState.Ready(medication)
+                    _uiState.value = MedicationDetailUiState.Ready(medication, statusMessage = "refilled")
                 }
                 .onFailure { error ->
                     _uiState.value = when (error) {
@@ -72,7 +72,7 @@ class MedicationDetailViewModel @Inject constructor(
         viewModelScope.launch {
             medicationRepository.skipDose(medicationId)
                 .onSuccess { medication ->
-                    _uiState.value = MedicationDetailUiState.Ready(medication)
+                    _uiState.value = MedicationDetailUiState.Ready(medication, statusMessage = "skipped")
                 }
                 .onFailure { error ->
                     _uiState.value = when (error) {

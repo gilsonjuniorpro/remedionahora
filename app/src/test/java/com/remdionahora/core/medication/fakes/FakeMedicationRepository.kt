@@ -7,12 +7,15 @@ class FakeMedicationRepository(
     private var result: Result<List<MedicationSummary>> = Result.success(emptyList()),
     private var markResult: Result<MedicationSummary> = Result.failure(IllegalStateException("unset")),
     private var refillResult: Result<MedicationSummary> = Result.failure(IllegalStateException("unset")),
+    private var skipResult: Result<MedicationSummary> = Result.failure(IllegalStateException("unset")),
 ) : MedicationRepository {
     var listCalls: Int = 0
         private set
     var markCalls: Int = 0
         private set
     var refillCalls: Int = 0
+        private set
+    var skipCalls: Int = 0
         private set
     var lastMarkedId: String? = null
         private set
@@ -46,5 +49,14 @@ class FakeMedicationRepository(
         refillCalls += 1
         lastRefilledId = medicationId
         return refillResult
+    }
+
+    fun setSkipResult(value: Result<MedicationSummary>) {
+        skipResult = value
+    }
+
+    override suspend fun skipDose(medicationId: String): Result<MedicationSummary> {
+        skipCalls += 1
+        return skipResult
     }
 }

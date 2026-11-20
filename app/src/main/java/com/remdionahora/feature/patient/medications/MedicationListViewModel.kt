@@ -91,6 +91,19 @@ class MedicationListViewModel @Inject constructor(
         }
     }
 
+    fun onSkipDose(medicationId: String) {
+        viewModelScope.launch {
+            medicationRepository.skipDose(medicationId)
+                .onSuccess { refresh() }
+                .onFailure { error ->
+                    _uiState.value = MedicationListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
+        }
+    }
+
     private fun publishCachedSuccess() {
         val current = _uiState.value
         if (current is MedicationListUiState.Success) {

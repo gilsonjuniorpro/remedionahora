@@ -45,6 +45,14 @@ class MockMedicationApi @Inject constructor(
             seed.copy(lastTakenLabel = lastTaken[medicationId])
         }
 
+    override suspend fun skipDose(medicationId: String): MedicationDto =
+        networkSimulator.run {
+            val current = currentMedications().firstOrNull { it.id == medicationId }
+                ?: throw MedicationError.NotFound()
+            lastTaken[medicationId] = DEMO_SKIPPED_LABEL
+            current.copy(lastTakenLabel = DEMO_SKIPPED_LABEL)
+        }
+
     fun resetStock() {
         stock.clear()
         lastTaken.clear()
@@ -61,5 +69,6 @@ class MockMedicationApi @Inject constructor(
 
     companion object {
         const val DEMO_LAST_TAKEN_LABEL = "Agora (demo)"
+        const val DEMO_SKIPPED_LABEL = "Adiada (demo)"
     }
 }

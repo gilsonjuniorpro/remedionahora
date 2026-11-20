@@ -42,6 +42,7 @@ fun MedicationListRoute(
         onRetry = viewModel::refresh,
         onDoseTaken = viewModel::onDoseTaken,
         onRefillStock = viewModel::onRefillStock,
+        onSkipDose = viewModel::onSkipDose,
         onToggleLowStockFilter = viewModel::onToggleLowStockFilter,
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onCycleSortOrder = viewModel::onCycleSortOrder,
@@ -56,6 +57,7 @@ fun MedicationListScreen(
     onRetry: () -> Unit,
     onDoseTaken: (String) -> Unit,
     onRefillStock: (String) -> Unit,
+    onSkipDose: (String) -> Unit,
     onToggleLowStockFilter: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onCycleSortOrder: () -> Unit,
@@ -177,6 +179,7 @@ fun MedicationListScreen(
                                 medication = medication,
                                 onDoseTaken = onDoseTaken,
                                 onRefillStock = onRefillStock,
+                                onSkipDose = onSkipDose,
                             )
                         }
                     }
@@ -191,6 +194,7 @@ private fun MedicationRow(
     medication: MedicationSummary,
     onDoseTaken: (String) -> Unit,
     onRefillStock: (String) -> Unit,
+    onSkipDose: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(
@@ -257,6 +261,12 @@ private fun MedicationRow(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(text = stringResource(R.string.action_refill_stock))
+        }
+        OutlinedButton(
+            onClick = { onSkipDose(medication.id) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_skip_dose))
         }
     }
 }

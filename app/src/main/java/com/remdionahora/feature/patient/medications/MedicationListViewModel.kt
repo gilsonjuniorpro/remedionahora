@@ -108,6 +108,19 @@ class MedicationListViewModel @Inject constructor(
         }
     }
 
+    fun onClearDoseHistory() {
+        viewModelScope.launch {
+            medicationRepository.clearDoseEvents()
+                .onSuccess { refresh(statusMessage = STATUS_HISTORY_CLEARED) }
+                .onFailure { error ->
+                    _uiState.value = MedicationListUiState.Error(
+                        reason = error.toReason(),
+                        canRetry = true,
+                    )
+                }
+        }
+    }
+
     private fun publishCachedSuccess() {
         val current = _uiState.value
         if (current is MedicationListUiState.Success) {
@@ -141,6 +154,7 @@ class MedicationListViewModel @Inject constructor(
         const val STATUS_DOSE_TAKEN = "dose_taken"
         const val STATUS_REFILLED = "refilled"
         const val STATUS_SKIPPED = "skipped"
+        const val STATUS_HISTORY_CLEARED = "history_cleared"
     }
 }
 

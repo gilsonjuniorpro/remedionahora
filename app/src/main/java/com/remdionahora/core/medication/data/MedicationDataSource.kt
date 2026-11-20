@@ -11,4 +11,5 @@ interface MedicationDataSource {
     suspend fun refillStock(medicationId: String): MedicationDto
     suspend fun skipDose(medicationId: String): MedicationDto
     suspend fun listDoseEvents(): List<DoseEventDto>
+    suspend fun clearDoseEvents()
 }

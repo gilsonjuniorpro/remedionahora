@@ -66,6 +66,10 @@ class MockMedicationApi @Inject constructor(
     override suspend fun listDoseEvents(): List<DoseEventDto> =
         networkSimulator.run { events.toList() }
 
+    override suspend fun clearDoseEvents() {
+        networkSimulator.run { events.clear() }
+    }
+
     fun resetStock() {
         stock.clear()
         lastTaken.clear()

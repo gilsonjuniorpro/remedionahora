@@ -48,6 +48,7 @@ fun MedicationListRoute(
         onToggleLowStockFilter = viewModel::onToggleLowStockFilter,
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onCycleSortOrder = viewModel::onCycleSortOrder,
+        onClearDoseHistory = viewModel::onClearDoseHistory,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -64,6 +65,7 @@ fun MedicationListScreen(
     onToggleLowStockFilter: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onCycleSortOrder: () -> Unit,
+    onClearDoseHistory: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -130,6 +132,7 @@ fun MedicationListScreen(
                         "dose_taken" -> stringResource(R.string.patient_status_dose_taken)
                         "refilled" -> stringResource(R.string.patient_status_refilled)
                         "skipped" -> stringResource(R.string.patient_status_skipped)
+                        "history_cleared" -> stringResource(R.string.patient_status_history_cleared)
                         else -> key
                     }
                     DemoStatusMessage(message = message)
@@ -201,6 +204,14 @@ fun MedicationListScreen(
                                     text = stringResource(R.string.patient_dose_history_title),
                                     style = MaterialTheme.typography.titleMedium,
                                 )
+                            }
+                            item(key = "dose_history_clear") {
+                                OutlinedButton(
+                                    onClick = onClearDoseHistory,
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text(text = stringResource(R.string.action_clear_dose_history))
+                                }
                             }
                             items(uiState.content.doseEvents.take(5), key = { "evt-${it.medicationId}-${it.actionLabel}-${it.medicationName}" }) { event ->
                                 Text(

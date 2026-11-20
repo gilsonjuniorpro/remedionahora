@@ -44,6 +44,7 @@
     <string name="action_show_pending_only">Mostrar só pendentes</string>
     <string name="action_show_all_dependents">Mostrar todos os dependentes</string>
     <string name="action_confirm_remote_dose">Confirmar dose remota</string>
+    <string name="action_confirm_all_pending">Confirmar todas as pendências</string>
     <string name="action_reset_demo">Resetar demonstração</string>
     <string name="action_enable_forced_failure">Forçar falha de rede</string>
     <string name="action_disable_forced_failure">Desligar falha forçada</string>

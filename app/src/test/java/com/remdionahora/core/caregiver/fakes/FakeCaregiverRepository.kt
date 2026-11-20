@@ -6,10 +6,13 @@ import com.remdionahora.core.caregiver.domain.DependentSummary
 class FakeCaregiverRepository(
     private var result: Result<List<DependentSummary>> = Result.success(emptyList()),
     private var confirmResult: Result<DependentSummary> = Result.failure(IllegalStateException("unset")),
+    private var confirmAllResult: Result<List<DependentSummary>> = Result.failure(IllegalStateException("unset")),
 ) : CaregiverRepository {
     var listCalls: Int = 0
         private set
     var confirmCalls: Int = 0
+        private set
+    var confirmAllCalls: Int = 0
         private set
     var lastConfirmedId: String? = null
         private set
@@ -31,5 +34,14 @@ class FakeCaregiverRepository(
         confirmCalls += 1
         lastConfirmedId = dependentId
         return confirmResult
+    }
+
+    fun setConfirmAllResult(value: Result<List<DependentSummary>>) {
+        confirmAllResult = value
+    }
+
+    override suspend fun confirmAllPendingDoses(): Result<List<DependentSummary>> {
+        confirmAllCalls += 1
+        return confirmAllResult
     }
 }

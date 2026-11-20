@@ -40,6 +40,7 @@ fun DependentListRoute(
         onRetry = viewModel::refresh,
         onTogglePendingFilter = viewModel::onTogglePendingFilter,
         onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
+        onConfirmAllPending = viewModel::onConfirmAllPending,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -51,6 +52,7 @@ fun DependentListScreen(
     onRetry: () -> Unit,
     onTogglePendingFilter: () -> Unit,
     onConfirmRemoteDose: (String) -> Unit,
+    onConfirmAllPending: () -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -91,6 +93,13 @@ fun DependentListScreen(
                     stringResource(R.string.caregiver_dependents_filter_a11y_on)
                 } else {
                     stringResource(R.string.caregiver_dependents_filter_a11y_off)
+                }
+                Button(
+                    onClick = onConfirmAllPending,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = uiState.content.dependents.any { it.pendingDoses > 0 },
+                ) {
+                    Text(stringResource(R.string.action_confirm_all_pending))
                 }
                 OutlinedButton(
                     onClick = onTogglePendingFilter,

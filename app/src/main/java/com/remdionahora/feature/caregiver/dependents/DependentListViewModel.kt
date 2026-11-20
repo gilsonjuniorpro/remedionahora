@@ -55,4 +55,14 @@ class DependentListViewModel @Inject constructor(
                 }
         }
     }
+
+    fun onConfirmAllPending() {
+        viewModelScope.launch {
+            caregiverRepository.confirmAllPendingDoses()
+                .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = DependentListUiState.Error(canRetry = true)
+                }
+        }
+    }
 }

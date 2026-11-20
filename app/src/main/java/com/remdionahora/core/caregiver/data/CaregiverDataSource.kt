@@ -6,4 +6,5 @@ import com.remdionahora.core.caregiver.data.dto.ListDependentsResponseDto
 interface CaregiverDataSource {
     suspend fun listDependents(): ListDependentsResponseDto
     suspend fun confirmRemoteDose(dependentId: String): DependentDto
+    suspend fun confirmAllPendingDoses(): ListDependentsResponseDto
 }

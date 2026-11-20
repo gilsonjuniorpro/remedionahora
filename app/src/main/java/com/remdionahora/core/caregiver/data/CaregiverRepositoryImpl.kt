@@ -21,6 +21,11 @@ class CaregiverRepositoryImpl @Inject constructor(
             dataSource.confirmRemoteDose(dependentId).toDomain()
         }.mapFailure()
 
+    override suspend fun confirmAllPendingDoses(): Result<List<DependentSummary>> =
+        runCatching {
+            dataSource.confirmAllPendingDoses().dependents.map { it.toDomain() }
+        }.mapFailure()
+
     private fun DependentDto.toDomain(): DependentSummary =
         DependentSummary(id, displayName, relationshipLabel, pendingDoses)
 

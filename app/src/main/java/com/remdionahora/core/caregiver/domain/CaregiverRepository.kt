@@ -3,4 +3,6 @@ package com.remdionahora.core.caregiver.domain
 interface CaregiverRepository {
     suspend fun listDependents(): Result<List<DependentSummary>>
     suspend fun confirmRemoteDose(dependentId: String): Result<DependentSummary>
+
+    suspend fun confirmAllPendingDoses(): Result<List<DependentSummary>>
 }

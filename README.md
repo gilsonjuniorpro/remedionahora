@@ -14,7 +14,7 @@ Application ID: `com.remdionahora`
 | Role | Available now | Coming next |
 |------|---------------|-------------|
 | **Paciente** | Medication list, search, sort, refill, next/last dose, mark/skip taken, low-stock filter, empty/a11y states | Remote reminders / push |
-| **Cuidador** | Dependents list, search, pending filter, remote dose confirmation (single + all), empty/a11y states | Push / multi-device sync |
+| **Cuidador** | Dependents list, search, pending filter, remote dose confirmation (single + all), notes, empty/a11y states | Push / multi-device sync |
 
 The last selected demo profile is persisted with **DataStore** on device.
 
@@ -138,6 +138,7 @@ quality sections match what landed on `main`.
 - [x] Patient skip/defer dose
 - [x] About demo screen
 - [x] Patient dose event history
+- [x] Caregiver dependent notes
 
 ### Phase 2 — real API
 

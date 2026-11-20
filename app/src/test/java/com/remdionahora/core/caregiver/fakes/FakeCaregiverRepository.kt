@@ -44,4 +44,9 @@ class FakeCaregiverRepository(
         confirmAllCalls += 1
         return confirmAllResult
     }
+
+    override suspend fun updateNote(dependentId: String, note: String): Result<DependentSummary> =
+        Result.success(
+            DependentSummary(dependentId, "n/a", "n/a", 0, note),
+        )
 }

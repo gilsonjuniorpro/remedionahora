@@ -5,4 +5,5 @@ data class DependentSummary(
     val displayName: String,
     val relationshipLabel: String,
     val pendingDoses: Int,
+    val note: String = "",
 )

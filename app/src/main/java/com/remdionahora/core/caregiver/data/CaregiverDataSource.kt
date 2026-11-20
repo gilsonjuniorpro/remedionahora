@@ -7,4 +7,5 @@ interface CaregiverDataSource {
     suspend fun listDependents(): ListDependentsResponseDto
     suspend fun confirmRemoteDose(dependentId: String): DependentDto
     suspend fun confirmAllPendingDoses(): ListDependentsResponseDto
+    suspend fun updateNote(dependentId: String, note: String): DependentDto
 }

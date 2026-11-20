@@ -26,8 +26,13 @@ class CaregiverRepositoryImpl @Inject constructor(
             dataSource.confirmAllPendingDoses().dependents.map { it.toDomain() }
         }.mapFailure()
 
+    override suspend fun updateNote(dependentId: String, note: String): Result<DependentSummary> =
+        runCatching {
+            dataSource.updateNote(dependentId, note).toDomain()
+        }.mapFailure()
+
     private fun DependentDto.toDomain(): DependentSummary =
-        DependentSummary(id, displayName, relationshipLabel, pendingDoses)
+        DependentSummary(id, displayName, relationshipLabel, pendingDoses, note)
 
     private fun <T> Result<T>.mapFailure(): Result<T> =
         recoverCatching { error ->

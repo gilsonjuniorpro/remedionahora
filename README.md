@@ -13,8 +13,8 @@ Application ID: `com.remdionahora`
 
 | Role | Available now | Coming next |
 |------|---------------|-------------|
-| **Paciente** | Medication list, search, sort, refill, next/last dose, mark/skip taken, low-stock filter, empty/a11y states | Remote reminders / push |
-| **Cuidador** | Dependents list, search, pending filter, remote dose confirmation (single + all), notes, empty/a11y states | Push / multi-device sync |
+| **Paciente** | Medication list + detail, search, sort, refill/skip, history clear, low/out-of-stock/schedule filters, empty/a11y states | Remote reminders / push |
+| **Cuidador** | Dependents list + detail, search, sort, pending filter, remote confirm (single + all), notes clear, empty/a11y states | Push / multi-device sync |
 
 The last selected demo profile is persisted with **DataStore** on device.
 
@@ -151,6 +151,16 @@ quality sections match what landed on `main`.
 
 - [x] Phase 1 demo polish complete
 - [x] Patient medication detail screen
+
+- [x] Clear patient dose history
+- [x] Caregiver dependent sort by pending
+- [x] Demo latency presets (0/250/1000/2000 ms)
+- [x] Patient out-of-stock filter
+- [x] Patient schedule-only filter
+- [x] Caregiver clear dependent notes
+- [x] Medication detail mark / refill / skip
+- [x] Caregiver dependent detail
+- [x] JaCoCo unit coverage in CI
 
 ### Phase 2 — real API
 

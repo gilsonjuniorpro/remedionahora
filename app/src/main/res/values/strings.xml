@@ -21,6 +21,7 @@
     <string name="patient_medications_schedule_empty">Nenhum remédio com horário neste filtro.</string>
     <string name="patient_medications_search_label">Buscar remédio</string>
     <string name="patient_medications_search_empty">Nenhum remédio corresponde à busca.</string>
+    <string name="action_clear_medication_search">Limpar busca</string>
     <string name="patient_medications_error">Não foi possível carregar os remédios. Tente de novo.</string>
     <string name="patient_medications_filter_a11y_on">Filtro de estoque baixo ativo</string>
     <string name="patient_medications_filter_a11y_off">Filtro de estoque baixo desligado</string>

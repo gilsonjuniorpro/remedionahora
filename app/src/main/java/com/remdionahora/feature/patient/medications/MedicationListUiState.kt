@@ -12,6 +12,7 @@ enum class MedicationSortOrder {
 data class MedicationListContent(
     val medications: List<MedicationSummary>,
     val showOnlyLowStock: Boolean = false,
+    val showOnlyOutOfStock: Boolean = false,
     val searchQuery: String = "",
     val sortOrder: MedicationSortOrder = MedicationSortOrder.NAME,
     val doseEvents: List<DoseEvent> = emptyList(),
@@ -22,6 +23,7 @@ data class MedicationListContent(
             val filtered = medications
                 .asSequence()
                 .filter { !showOnlyLowStock || it.isLowStock }
+                .filter { !showOnlyOutOfStock || it.isOutOfStock }
                 .filter {
                     searchQuery.isBlank() || it.name.contains(searchQuery.trim(), ignoreCase = true)
                 }

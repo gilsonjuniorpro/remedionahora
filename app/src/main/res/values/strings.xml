@@ -15,6 +15,8 @@
     <string name="patient_medications_loading">Carregando remédios</string>
     <string name="patient_medications_empty">Nenhum remédio cadastrado nesta demonstração.</string>
     <string name="patient_medications_filter_empty">Nenhum remédio com estoque baixo neste filtro.</string>
+    <string name="patient_medications_out_of_stock_empty">Nenhum remédio sem estoque neste filtro.</string>
+    <string name="action_show_out_of_stock_only">Mostrar só sem estoque</string>
     <string name="patient_medications_search_label">Buscar remédio</string>
     <string name="patient_medications_search_empty">Nenhum remédio corresponde à busca.</string>
     <string name="patient_medications_error">Não foi possível carregar os remédios. Tente de novo.</string>

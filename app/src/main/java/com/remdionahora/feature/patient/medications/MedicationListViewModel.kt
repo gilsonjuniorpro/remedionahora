@@ -22,6 +22,7 @@ class MedicationListViewModel @Inject constructor(
     val uiState: StateFlow<MedicationListUiState> = _uiState.asStateFlow()
 
     private var showOnlyLowStock: Boolean = false
+    private var showOnlyOutOfStock: Boolean = false
     private var searchQuery: String = ""
     private var sortOrder: MedicationSortOrder = MedicationSortOrder.NAME
     private var cached: List<MedicationSummary> = emptyList()
@@ -52,6 +53,13 @@ class MedicationListViewModel @Inject constructor(
 
     fun onToggleLowStockFilter() {
         showOnlyLowStock = !showOnlyLowStock
+        if (showOnlyLowStock) showOnlyOutOfStock = false
+        publishCachedSuccess()
+    }
+
+    fun onToggleOutOfStockFilter() {
+        showOnlyOutOfStock = !showOnlyOutOfStock
+        if (showOnlyOutOfStock) showOnlyLowStock = false
         publishCachedSuccess()
     }
 
@@ -127,6 +135,7 @@ class MedicationListViewModel @Inject constructor(
             _uiState.value = MedicationListUiState.Success(
                 current.content.copy(
                     showOnlyLowStock = showOnlyLowStock,
+                    showOnlyOutOfStock = showOnlyOutOfStock,
                     searchQuery = searchQuery,
                     sortOrder = sortOrder,
                     doseEvents = cachedEvents,
@@ -144,6 +153,7 @@ class MedicationListViewModel @Inject constructor(
         MedicationListContent(
             medications = medications,
             showOnlyLowStock = showOnlyLowStock,
+            showOnlyOutOfStock = showOnlyOutOfStock,
             searchQuery = searchQuery,
             sortOrder = sortOrder,
             doseEvents = cachedEvents,

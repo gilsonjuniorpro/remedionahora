@@ -21,6 +21,7 @@ class DependentListViewModel @Inject constructor(
     private var searchQuery = ""
     private var sortOrder: DependentSortOrder = DependentSortOrder.NAME
     private var relationshipFilter: String? = null
+    private var showOnlyWithNotes = false
     private var cached: List<DependentSummary> = emptyList()
 
     init { refresh() }
@@ -32,9 +33,7 @@ class DependentListViewModel @Inject constructor(
                 onSuccess = { dependents ->
                     cached = dependents
                     if (dependents.isEmpty()) DependentListUiState.Empty
-                    else DependentListUiState.Success(
-                        DependentListContent(dependents, showOnlyPending, searchQuery, sortOrder, relationshipFilter),
-                    )
+                    else DependentListUiState.Success(currentContent(dependents))
                 },
                 onFailure = { DependentListUiState.Error(canRetry = true) },
             )
@@ -43,6 +42,11 @@ class DependentListViewModel @Inject constructor(
 
     fun onTogglePendingFilter() {
         showOnlyPending = !showOnlyPending
+        publishCachedSuccess()
+    }
+
+    fun onToggleNotesFilter() {
+        showOnlyWithNotes = !showOnlyWithNotes
         publishCachedSuccess()
     }
 
@@ -69,21 +73,20 @@ class DependentListViewModel @Inject constructor(
 
     private fun publishCachedSuccess() {
         val current = _uiState.value
-        if (current is DependentListUiState.Success) {
-            _uiState.value = DependentListUiState.Success(
-                current.content.copy(
-                    showOnlyPending = showOnlyPending,
-                    searchQuery = searchQuery,
-                    sortOrder = sortOrder,
-                    relationshipFilter = relationshipFilter,
-                ),
-            )
-        } else if (cached.isNotEmpty()) {
-            _uiState.value = DependentListUiState.Success(
-                DependentListContent(cached, showOnlyPending, searchQuery, sortOrder, relationshipFilter),
-            )
+        if (current is DependentListUiState.Success || cached.isNotEmpty()) {
+            _uiState.value = DependentListUiState.Success(currentContent(cached))
         }
     }
+
+    private fun currentContent(dependents: List<DependentSummary>): DependentListContent =
+        DependentListContent(
+            dependents = dependents,
+            showOnlyPending = showOnlyPending,
+            searchQuery = searchQuery,
+            sortOrder = sortOrder,
+            relationshipFilter = relationshipFilter,
+            showOnlyWithNotes = showOnlyWithNotes,
+        )
 
     fun onConfirmRemoteDose(dependentId: String) {
         viewModelScope.launch {

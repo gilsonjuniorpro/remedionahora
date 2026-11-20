@@ -7,6 +7,8 @@ package com.remdionahora.core.medication.domain
 interface MedicationRepository {
     suspend fun listMedications(): Result<List<MedicationSummary>>
 
+    suspend fun getMedication(medicationId: String): Result<MedicationSummary>
+
     suspend fun markDoseTaken(medicationId: String): Result<MedicationSummary>
 
     suspend fun refillStock(medicationId: String): Result<MedicationSummary>

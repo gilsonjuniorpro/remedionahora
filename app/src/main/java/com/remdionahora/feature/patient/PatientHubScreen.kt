@@ -7,10 +7,12 @@ import com.remdionahora.feature.patient.medications.MedicationListRoute
 @Composable
 fun PatientHubRoute(
     onSwitchProfile: () -> Unit,
+    onOpenMedication: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     MedicationListRoute(
         onSwitchProfile = onSwitchProfile,
+        onOpenMedication = onOpenMedication,
         modifier = modifier,
     )
 }

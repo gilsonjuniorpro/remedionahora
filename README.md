@@ -149,6 +149,7 @@ quality sections match what landed on `main`.
 - [x] Stacked PR helper script
 
 - [x] Phase 1 demo polish complete
+- [x] Patient medication detail screen
 
 ### Phase 2 — real API
 

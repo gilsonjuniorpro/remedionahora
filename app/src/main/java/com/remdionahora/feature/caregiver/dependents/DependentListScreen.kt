@@ -32,6 +32,7 @@ import com.remdionahora.core.ui.DemoStatusMessage
 @Composable
 fun DependentListRoute(
     onSwitchProfile: () -> Unit,
+    onOpenDependent: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DependentListViewModel = hiltViewModel(),
 ) {
@@ -46,6 +47,7 @@ fun DependentListRoute(
         onCycleSortOrder = viewModel::onCycleSortOrder,
         onSaveNote = viewModel::onSaveNote,
         onClearNote = viewModel::onClearNote,
+        onOpenDependent = onOpenDependent,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -62,6 +64,7 @@ fun DependentListScreen(
     onCycleSortOrder: () -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
+    onOpenDependent: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -182,6 +185,7 @@ fun DependentListScreen(
                                 onConfirmRemoteDose = onConfirmRemoteDose,
                                 onSaveNote = onSaveNote,
                                 onClearNote = onClearNote,
+                                onOpenDependent = onOpenDependent,
                             )
                         }
                     }
@@ -197,6 +201,7 @@ private fun DependentRow(
     onConfirmRemoteDose: (String) -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
+    onOpenDependent: (String) -> Unit,
 ) {
     val a11y = stringResource(
         R.string.caregiver_dependent_row_a11y,
@@ -228,6 +233,12 @@ private fun DependentRow(
             ) {
                 Text(stringResource(R.string.action_clear_demo_note))
             }
+        }
+        OutlinedButton(
+            onClick = { onOpenDependent(dependent.id) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.action_open_dependent_detail))
         }
         Button(
             onClick = { onConfirmRemoteDose(dependent.id) },

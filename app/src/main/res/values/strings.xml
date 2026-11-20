@@ -72,6 +72,9 @@
     <string name="action_confirm_all_pending">Confirmar todas as pendências</string>
     <string name="action_add_demo_note">Adicionar nota demo</string>
     <string name="action_clear_demo_note">Limpar nota</string>
+    <string name="action_open_dependent_detail">Ver detalhe</string>
+    <string name="caregiver_dependent_detail_title">Detalhe do dependente</string>
+    <string name="caregiver_dependent_detail_not_found">Dependente não encontrado nesta demonstração.</string>
     <string name="caregiver_dependent_note">Nota: %1$s</string>
     <string name="action_reset_demo">Resetar demonstração</string>
     <string name="action_enable_forced_failure">Forçar falha de rede</string>

@@ -25,6 +25,12 @@ class MockCaregiverApi @Inject constructor(
             ListDependentsResponseDto(dependents = currentDependents())
         }
 
+    override suspend fun getDependent(dependentId: String): DependentDto =
+        networkSimulator.run {
+            currentDependents().firstOrNull { it.id == dependentId }
+                ?: throw CaregiverError.NotFound()
+        }
+
     override suspend fun confirmRemoteDose(dependentId: String): DependentDto =
         networkSimulator.run {
             val current = currentDependents().firstOrNull { it.id == dependentId }

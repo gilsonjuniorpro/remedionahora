@@ -34,6 +34,7 @@
     <string name="patient_status_dose_taken">Dose marcada como tomada.</string>
     <string name="patient_status_refilled">Estoque reabastecido.</string>
     <string name="patient_status_skipped">Dose adiada.</string>
+    <string name="patient_low_stock_count">Remédios com estoque baixo: %1$d</string>
     <string name="action_show_low_stock_only">Mostrar só estoque baixo</string>
     <string name="action_show_all_medications">Mostrar todos os remédios</string>
     <string name="action_sort_by_name">Ordenar: nome</string>

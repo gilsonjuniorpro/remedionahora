@@ -141,6 +141,7 @@ quality sections match what landed on `main`.
 - [x] Caregiver dependent notes
 - [x] Patient action status messages
 - [x] Caregiver pending total summary
+- [x] Patient low-stock count banner
 
 ### Phase 2 — real API
 

@@ -33,6 +33,7 @@ import com.remdionahora.core.ui.DemoStatusMessage
 @Composable
 fun MedicationListRoute(
     onSwitchProfile: () -> Unit,
+    onOpenMedication: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: MedicationListViewModel = hiltViewModel(),
 ) {
@@ -40,6 +41,7 @@ fun MedicationListRoute(
     MedicationListScreen(
         uiState = uiState,
         onRetry = viewModel::refresh,
+        onOpenMedication = onOpenMedication,
         onDoseTaken = viewModel::onDoseTaken,
         onRefillStock = viewModel::onRefillStock,
         onSkipDose = viewModel::onSkipDose,
@@ -55,6 +57,7 @@ fun MedicationListRoute(
 fun MedicationListScreen(
     uiState: MedicationListUiState,
     onRetry: () -> Unit,
+    onOpenMedication: (String) -> Unit,
     onDoseTaken: (String) -> Unit,
     onRefillStock: (String) -> Unit,
     onSkipDose: (String) -> Unit,
@@ -214,6 +217,7 @@ fun MedicationListScreen(
                         items(uiState.content.visibleMedications, key = { it.id }) { medication ->
                             MedicationRow(
                                 medication = medication,
+                                onOpenMedication = onOpenMedication,
                                 onDoseTaken = onDoseTaken,
                                 onRefillStock = onRefillStock,
                                 onSkipDose = onSkipDose,
@@ -229,6 +233,7 @@ fun MedicationListScreen(
 @Composable
 private fun MedicationRow(
     medication: MedicationSummary,
+    onOpenMedication: (String) -> Unit,
     onDoseTaken: (String) -> Unit,
     onRefillStock: (String) -> Unit,
     onSkipDose: (String) -> Unit,
@@ -285,6 +290,12 @@ private fun MedicationRow(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        OutlinedButton(
+            onClick = { onOpenMedication(medication.id) },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_open_medication_detail))
         }
         Button(
             onClick = { onDoseTaken(medication.id) },

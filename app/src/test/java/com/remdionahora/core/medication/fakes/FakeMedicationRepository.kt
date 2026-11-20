@@ -40,6 +40,12 @@ class FakeMedicationRepository(
         return result
     }
 
+    override suspend fun getMedication(medicationId: String): Result<MedicationSummary> =
+        result.mapCatching { list ->
+            list.firstOrNull { it.id == medicationId }
+                ?: throw IllegalArgumentException("not found")
+        }
+
     override suspend fun markDoseTaken(medicationId: String): Result<MedicationSummary> {
         markCalls += 1
         lastMarkedId = medicationId

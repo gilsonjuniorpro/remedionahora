@@ -17,6 +17,11 @@ class MedicationRepositoryImpl @Inject constructor(
             dataSource.listMedications().medications.map { it.toDomain() }
         }.mapFailure()
 
+    override suspend fun getMedication(medicationId: String): Result<MedicationSummary> =
+        runCatching {
+            dataSource.getMedication(medicationId).toDomain()
+        }.mapFailure()
+
     override suspend fun markDoseTaken(medicationId: String): Result<MedicationSummary> =
         runCatching {
             dataSource.markDoseTaken(medicationId).toDomain()

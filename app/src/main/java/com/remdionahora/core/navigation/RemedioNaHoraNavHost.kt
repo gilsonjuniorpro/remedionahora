@@ -18,6 +18,7 @@ import com.remdionahora.core.demo.domain.DemoProfile
 import com.remdionahora.feature.about.AboutDemoRoute
 import com.remdionahora.feature.caregiver.CaregiverHubRoute
 import com.remdionahora.feature.patient.PatientHubRoute
+import com.remdionahora.feature.patient.medications.detail.MedicationDetailRoute
 import com.remdionahora.feature.profileselection.ProfileSelectionRoute
 
 @Composable
@@ -67,7 +68,13 @@ fun RemedioNaHoraNavHost(
             AboutDemoRoute(onBack = { navController.popBackStack() })
         }
         composable<PatientHubRoute> {
-            PatientHubRoute(onSwitchProfile = ::switchProfile)
+            PatientHubRoute(
+                onSwitchProfile = ::switchProfile,
+                onOpenMedication = { id -> navController.navigate(MedicationDetailRoute(id)) },
+            )
+        }
+        composable<MedicationDetailRoute> {
+            MedicationDetailRoute(onBack = { navController.popBackStack() })
         }
         composable<CaregiverHubRoute> {
             CaregiverHubRoute(onSwitchProfile = ::switchProfile)

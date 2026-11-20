@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.remdionahora.core.demo.DemoSessionViewModel
 import com.remdionahora.core.demo.domain.DemoProfile
+import com.remdionahora.feature.about.AboutDemoRoute
 import com.remdionahora.feature.caregiver.CaregiverHubRoute
 import com.remdionahora.feature.patient.PatientHubRoute
 import com.remdionahora.feature.profileselection.ProfileSelectionRoute
@@ -57,7 +58,13 @@ fun RemedioNaHoraNavHost(
         modifier = modifier,
     ) {
         composable<ProfileSelectionRoute> {
-            ProfileSelectionRoute(onProfileChosen = ::navigateToProfile)
+            ProfileSelectionRoute(
+                onProfileChosen = ::navigateToProfile,
+                onOpenAbout = { navController.navigate(AboutDemoRoute) },
+            )
+        }
+        composable<AboutDemoRoute> {
+            AboutDemoRoute(onBack = { navController.popBackStack() })
         }
         composable<PatientHubRoute> {
             PatientHubRoute(onSwitchProfile = ::switchProfile)

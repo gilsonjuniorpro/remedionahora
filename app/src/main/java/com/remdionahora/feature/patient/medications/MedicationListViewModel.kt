@@ -23,6 +23,7 @@ class MedicationListViewModel @Inject constructor(
 
     private var showOnlyLowStock: Boolean = false
     private var showOnlyOutOfStock: Boolean = false
+    private var showOnlyWithSchedule: Boolean = false
     private var searchQuery: String = ""
     private var sortOrder: MedicationSortOrder = MedicationSortOrder.NAME
     private var cached: List<MedicationSummary> = emptyList()
@@ -60,6 +61,11 @@ class MedicationListViewModel @Inject constructor(
     fun onToggleOutOfStockFilter() {
         showOnlyOutOfStock = !showOnlyOutOfStock
         if (showOnlyOutOfStock) showOnlyLowStock = false
+        publishCachedSuccess()
+    }
+
+    fun onToggleScheduleFilter() {
+        showOnlyWithSchedule = !showOnlyWithSchedule
         publishCachedSuccess()
     }
 
@@ -136,6 +142,7 @@ class MedicationListViewModel @Inject constructor(
                 current.content.copy(
                     showOnlyLowStock = showOnlyLowStock,
                     showOnlyOutOfStock = showOnlyOutOfStock,
+                    showOnlyWithSchedule = showOnlyWithSchedule,
                     searchQuery = searchQuery,
                     sortOrder = sortOrder,
                     doseEvents = cachedEvents,
@@ -154,6 +161,7 @@ class MedicationListViewModel @Inject constructor(
             medications = medications,
             showOnlyLowStock = showOnlyLowStock,
             showOnlyOutOfStock = showOnlyOutOfStock,
+            showOnlyWithSchedule = showOnlyWithSchedule,
             searchQuery = searchQuery,
             sortOrder = sortOrder,
             doseEvents = cachedEvents,

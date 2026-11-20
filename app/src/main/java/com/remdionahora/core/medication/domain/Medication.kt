@@ -13,5 +13,6 @@ data class MedicationSummary(
     val lastTakenLabel: String? = null,
 ) {
     val isLowStock: Boolean get() = remainingDoses <= lowStockThreshold
+    val isOutOfStock: Boolean get() = remainingDoses <= 0
     val nextDoseLabel: String? get() = scheduleLabels.firstOrNull()
 }

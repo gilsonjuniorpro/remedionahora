@@ -1,5 +1,6 @@
 package com.remdionahora.core.medication.fakes
 
+import com.remdionahora.core.medication.domain.DoseEvent
 import com.remdionahora.core.medication.domain.MedicationRepository
 import com.remdionahora.core.medication.domain.MedicationSummary
 
@@ -59,4 +60,6 @@ class FakeMedicationRepository(
         skipCalls += 1
         return skipResult
     }
+
+    override suspend fun listDoseEvents(): Result<List<DoseEvent>> = Result.success(emptyList())
 }

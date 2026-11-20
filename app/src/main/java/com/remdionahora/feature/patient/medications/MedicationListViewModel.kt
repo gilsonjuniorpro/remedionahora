@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.remdionahora.core.medication.domain.MedicationError
 import com.remdionahora.core.medication.domain.MedicationRepository
+import com.remdionahora.core.medication.domain.DoseEvent
 import com.remdionahora.core.medication.domain.MedicationSummary
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +25,7 @@ class MedicationListViewModel @Inject constructor(
     private var searchQuery: String = ""
     private var sortOrder: MedicationSortOrder = MedicationSortOrder.NAME
     private var cached: List<MedicationSummary> = emptyList()
+    private var cachedEvents: List<DoseEvent> = emptyList()
 
     init {
         refresh()
@@ -33,6 +35,8 @@ class MedicationListViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = MedicationListUiState.Loading
             val result = medicationRepository.listMedications()
+            val events = medicationRepository.listDoseEvents().getOrDefault(emptyList())
+            cachedEvents = events
             _uiState.value = result.fold(
                 onSuccess = { medications ->
                     cached = medications
@@ -112,6 +116,7 @@ class MedicationListViewModel @Inject constructor(
                     showOnlyLowStock = showOnlyLowStock,
                     searchQuery = searchQuery,
                     sortOrder = sortOrder,
+                    doseEvents = cachedEvents,
                 ),
             )
         } else if (cached.isNotEmpty()) {
@@ -125,6 +130,7 @@ class MedicationListViewModel @Inject constructor(
             showOnlyLowStock = showOnlyLowStock,
             searchQuery = searchQuery,
             sortOrder = sortOrder,
+            doseEvents = cachedEvents,
         )
 }
 

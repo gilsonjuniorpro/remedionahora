@@ -174,6 +174,25 @@ fun MedicationListScreen(
                         contentPadding = PaddingValues(bottom = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        if (uiState.content.doseEvents.isNotEmpty()) {
+                            item(key = "dose_history_header") {
+                                Text(
+                                    text = stringResource(R.string.patient_dose_history_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                )
+                            }
+                            items(uiState.content.doseEvents.take(5), key = { "evt-${it.medicationId}-${it.actionLabel}-${it.medicationName}" }) { event ->
+                                Text(
+                                    text = stringResource(
+                                        R.string.patient_dose_history_row,
+                                        event.medicationName,
+                                        event.actionLabel,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
                         items(uiState.content.visibleMedications, key = { it.id }) { medication ->
                             MedicationRow(
                                 medication = medication,

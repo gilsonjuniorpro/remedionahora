@@ -113,6 +113,14 @@ fun DependentListScreen(
                     color = if (uiState.content.totalPendingDoses > 0) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Text(
+                    text = stringResource(
+                        R.string.caregiver_notes_count,
+                        uiState.content.notesCount,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 val searchLabel = stringResource(R.string.caregiver_dependents_search_label)
                 OutlinedTextField(
                     value = uiState.content.searchQuery,

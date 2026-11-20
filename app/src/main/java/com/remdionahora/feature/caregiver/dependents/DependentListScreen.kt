@@ -46,6 +46,7 @@ fun DependentListRoute(
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onCycleSortOrder = viewModel::onCycleSortOrder,
         onCycleRelationshipFilter = viewModel::onCycleRelationshipFilter,
+        onToggleNotesFilter = viewModel::onToggleNotesFilter,
         onSaveNote = viewModel::onSaveNote,
         onClearNote = viewModel::onClearNote,
         onClearAllNotes = viewModel::onClearAllNotes,
@@ -65,6 +66,7 @@ fun DependentListScreen(
     onSearchQueryChange: (String) -> Unit,
     onCycleSortOrder: () -> Unit,
     onCycleRelationshipFilter: () -> Unit,
+    onToggleNotesFilter: () -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
     onClearAllNotes: () -> Unit,
@@ -179,6 +181,18 @@ fun DependentListScreen(
                     )
                 }
                 OutlinedButton(
+                    onClick = onToggleNotesFilter,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = if (uiState.content.showOnlyWithNotes) {
+                            stringResource(R.string.action_show_all_dependents)
+                        } else {
+                            stringResource(R.string.action_show_notes_only)
+                        },
+                    )
+                }
+                OutlinedButton(
                     onClick = onTogglePendingFilter,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -190,10 +204,12 @@ fun DependentListScreen(
                     )
                 }
                 if (uiState.content.isFilteredEmpty) {
-                    val emptyMessage = if (uiState.content.searchQuery.isNotBlank()) {
-                        stringResource(R.string.caregiver_dependents_search_empty)
-                    } else {
-                        stringResource(R.string.caregiver_dependents_filter_empty)
+                    val emptyMessage = when {
+                        uiState.content.searchQuery.isNotBlank() ->
+                            stringResource(R.string.caregiver_dependents_search_empty)
+                        uiState.content.showOnlyWithNotes ->
+                            stringResource(R.string.caregiver_dependents_notes_empty)
+                        else -> stringResource(R.string.caregiver_dependents_filter_empty)
                     }
                     DemoStatusMessage(
                         message = emptyMessage,
@@ -201,6 +217,7 @@ fun DependentListScreen(
                         onAction = {
                             if (uiState.content.searchQuery.isNotBlank()) onSearchQueryChange("")
                             if (uiState.content.showOnlyPending) onTogglePendingFilter()
+                            if (uiState.content.showOnlyWithNotes) onToggleNotesFilter()
                         },
                     )
                 } else {

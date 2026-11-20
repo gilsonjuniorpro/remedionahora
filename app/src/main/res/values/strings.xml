@@ -34,6 +34,7 @@
     <string name="action_refill_stock">Reabastecer estoque</string>
     <string name="action_skip_dose">Adiar dose</string>
     <string name="patient_dose_history_title">Histórico recente</string>
+    <string name="patient_dose_history_count">Eventos no histórico: %1$d</string>
     <string name="patient_dose_history_row">%1$s · %2$s</string>
     <string name="patient_status_dose_taken">Dose marcada como tomada.</string>
     <string name="patient_status_refilled">Estoque reabastecido.</string>

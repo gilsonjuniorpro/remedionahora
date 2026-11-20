@@ -45,6 +45,7 @@ fun DependentListRoute(
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onCycleSortOrder = viewModel::onCycleSortOrder,
         onSaveNote = viewModel::onSaveNote,
+        onClearNote = viewModel::onClearNote,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -60,6 +61,7 @@ fun DependentListScreen(
     onSearchQueryChange: (String) -> Unit,
     onCycleSortOrder: () -> Unit,
     onSaveNote: (String, String) -> Unit,
+    onClearNote: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -179,6 +181,7 @@ fun DependentListScreen(
                                 dependent = dependent,
                                 onConfirmRemoteDose = onConfirmRemoteDose,
                                 onSaveNote = onSaveNote,
+                                onClearNote = onClearNote,
                             )
                         }
                     }
@@ -193,6 +196,7 @@ private fun DependentRow(
     dependent: DependentSummary,
     onConfirmRemoteDose: (String) -> Unit,
     onSaveNote: (String, String) -> Unit,
+    onClearNote: (String) -> Unit,
 ) {
     val a11y = stringResource(
         R.string.caregiver_dependent_row_a11y,
@@ -218,6 +222,12 @@ private fun DependentRow(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            OutlinedButton(
+                onClick = { onClearNote(dependent.id) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.action_clear_demo_note))
+            }
         }
         Button(
             onClick = { onConfirmRemoteDose(dependent.id) },

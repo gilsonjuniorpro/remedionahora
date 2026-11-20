@@ -105,4 +105,8 @@ class DependentListViewModel @Inject constructor(
                 }
         }
     }
+
+    fun onClearNote(dependentId: String) {
+        onSaveNote(dependentId, "")
+    }
 }

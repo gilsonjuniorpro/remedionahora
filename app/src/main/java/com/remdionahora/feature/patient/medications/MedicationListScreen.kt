@@ -249,6 +249,14 @@ fun MedicationListScreen(
                             text = stringResource(R.string.patient_dose_history_title),
                             style = MaterialTheme.typography.titleMedium,
                         )
+                        Text(
+                            text = stringResource(
+                                R.string.patient_dose_history_count,
+                                uiState.content.doseHistoryCount,
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                         OutlinedButton(
                             onClick = onClearDoseHistory,
                             modifier = Modifier.fillMaxWidth(),

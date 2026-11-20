@@ -113,6 +113,15 @@ fun MedicationListScreen(
                 )
             }
             is MedicationListUiState.Success -> {
+                Text(
+                    text = stringResource(
+                        R.string.patient_low_stock_count,
+                        uiState.content.lowStockCount,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (uiState.content.lowStockCount > 0) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 uiState.content.statusMessage?.let { key ->
                     val message = when (key) {
                         "dose_taken" -> stringResource(R.string.patient_status_dose_taken)

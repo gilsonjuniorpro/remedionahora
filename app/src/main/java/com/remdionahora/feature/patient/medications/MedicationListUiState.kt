@@ -34,6 +34,9 @@ data class MedicationListContent(
 
     val isFilteredEmpty: Boolean
         get() = medications.isNotEmpty() && visibleMedications.isEmpty()
+
+    val lowStockCount: Int
+        get() = medications.count { it.isLowStock }
 }
 
 sealed interface MedicationListUiState {

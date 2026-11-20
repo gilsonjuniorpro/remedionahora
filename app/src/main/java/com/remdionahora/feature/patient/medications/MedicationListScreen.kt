@@ -168,6 +168,14 @@ fun MedicationListScreen(
                     label = { Text(searchLabel) },
                     singleLine = true,
                 )
+                if (uiState.content.searchQuery.isNotBlank()) {
+                    OutlinedButton(
+                        onClick = { onSearchQueryChange("") },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(text = stringResource(R.string.action_clear_medication_search))
+                    }
+                }
                 val filterState = if (uiState.content.showOnlyLowStock) {
                     stringResource(R.string.patient_medications_filter_a11y_on)
                 } else {

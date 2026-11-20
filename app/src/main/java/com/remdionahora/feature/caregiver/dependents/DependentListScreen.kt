@@ -131,6 +131,15 @@ fun DependentListScreen(
                 )
                 Text(
                     text = stringResource(
+                        R.string.caregiver_pending_dependent_count,
+                        uiState.content.pendingDependentCount,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (uiState.content.pendingDependentCount > 0) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(
                         R.string.caregiver_notes_count,
                         uiState.content.notesCount,
                     ),

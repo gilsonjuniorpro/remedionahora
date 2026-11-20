@@ -19,6 +19,9 @@ data object AboutDemoRoute
 @Serializable
 data class MedicationDetailRoute(val medicationId: String)
 
+@Serializable
+data class DependentDetailRoute(val dependentId: String)
+
 fun NavController.navigateToProfileHub(profile: DemoProfile) {
     when (profile) {
         DemoProfile.PATIENT -> navigate(PatientHubRoute) { launchSingleTop = true }

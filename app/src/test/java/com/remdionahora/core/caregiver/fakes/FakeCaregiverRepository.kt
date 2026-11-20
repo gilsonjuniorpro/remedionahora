@@ -30,6 +30,16 @@ class FakeCaregiverRepository(
         return result
     }
 
+    override suspend fun getDependent(dependentId: String): Result<DependentSummary> =
+        result.fold(
+            onSuccess = { list ->
+                list.firstOrNull { it.id == dependentId }
+                    ?.let { Result.success(it) }
+                    ?: Result.failure(com.remdionahora.core.caregiver.domain.CaregiverError.NotFound())
+            },
+            onFailure = { Result.failure(it) },
+        )
+
     override suspend fun confirmRemoteDose(dependentId: String): Result<DependentSummary> {
         confirmCalls += 1
         lastConfirmedId = dependentId

@@ -36,6 +36,9 @@ data class DependentListContent(
 
     val notesCount: Int
         get() = dependents.count { it.note.isNotBlank() }
+
+    val zeroPendingCount: Int
+        get() = dependents.count { it.pendingDoses == 0 }
 }
 
 sealed interface DependentListUiState {

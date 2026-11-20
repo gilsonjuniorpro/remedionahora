@@ -31,6 +31,9 @@ data class DependentListContent(
 
     val totalPendingDoses: Int
         get() = dependents.sumOf { it.pendingDoses }
+
+    val notesCount: Int
+        get() = dependents.count { it.note.isNotBlank() }
 }
 
 sealed interface DependentListUiState {

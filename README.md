@@ -83,7 +83,8 @@ app/
 ### CI
 
 Pull requests and pushes to `main` run **Android CI** (GitHub Actions):
-`:app:assembleDebug`, `:app:testDebugUnitTest`, and `:app:lintDebug`.
+`:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:jacocoTestReport`, and `:app:lintDebug`.
+JaCoCo HTML/XML reports are uploaded as the `jacoco-report` artifact.
 
 ### Stacked PR helper
 

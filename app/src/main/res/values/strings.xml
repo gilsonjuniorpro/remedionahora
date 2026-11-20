@@ -43,6 +43,7 @@
     <string name="patient_low_stock_count">Remédios com estoque baixo: %1$d</string>
     <string name="patient_out_of_stock_count">Remédios sem estoque: %1$d</string>
     <string name="patient_scheduled_count">Remédios com horário: %1$d</string>
+    <string name="patient_total_medication_count">Total de remédios: %1$d</string>
     <string name="patient_medication_detail_title">Detalhe do remédio</string>
     <string name="patient_medication_detail_not_found">Remédio não encontrado nesta demonstração.</string>
     <string name="patient_medication_detail_schedule">Horários: %1$s</string>

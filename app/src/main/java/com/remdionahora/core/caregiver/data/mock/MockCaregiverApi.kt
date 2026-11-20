@@ -32,6 +32,12 @@ class MockCaregiverApi @Inject constructor(
             current.copy(pendingDoses = remaining - 1)
         }
 
+    override suspend fun confirmAllPendingDoses(): ListDependentsResponseDto =
+        networkSimulator.run {
+            pending.keys.forEach { pending[it] = 0 }
+            ListDependentsResponseDto(dependents = currentDependents())
+        }
+
     fun resetPendingDoses() {
         pending.clear()
         CaregiverSeed.dependents.forEach { pending[it.id] = it.pendingDoses }

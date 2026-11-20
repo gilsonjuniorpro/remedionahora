@@ -69,6 +69,9 @@ fun DependentListScreen(
         OutlinedButton(onClick = onSwitchProfile, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.action_switch_demo_profile))
         }
+        OutlinedButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.action_refresh_list))
+        }
         when (uiState) {
             DependentListUiState.Loading -> {
                 val loading = stringResource(R.string.caregiver_dependents_loading)

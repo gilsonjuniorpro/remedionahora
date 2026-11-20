@@ -162,6 +162,14 @@ quality sections match what landed on `main`.
 - [x] Caregiver dependent detail
 - [x] JaCoCo unit coverage in CI
 
+- [x] Caregiver relationship filter
+- [x] Caregiver notes-only filter and notes count
+- [x] Clear all caregiver notes
+- [x] Dose history respects search
+- [x] Scheduled medication count
+- [x] About BuildConfig version
+- [x] Medication detail action status messages
+
 ### Phase 2 — real API
 
 - Flip mock data sources for HTTP-backed repositories

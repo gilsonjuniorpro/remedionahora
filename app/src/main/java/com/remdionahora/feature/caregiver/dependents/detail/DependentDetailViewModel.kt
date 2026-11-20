@@ -42,7 +42,7 @@ class DependentDetailViewModel @Inject constructor(
         viewModelScope.launch {
             caregiverRepository.confirmRemoteDose(dependentId)
                 .onSuccess { dependent ->
-                    _uiState.value = DependentDetailUiState.Ready(dependent)
+                    _uiState.value = DependentDetailUiState.Ready(dependent, statusMessage = "dose_confirmed")
                 }
                 .onFailure { error ->
                     _uiState.value = when (error) {
@@ -57,7 +57,7 @@ class DependentDetailViewModel @Inject constructor(
         viewModelScope.launch {
             caregiverRepository.updateNote(dependentId, DEMO_NOTE)
                 .onSuccess { dependent ->
-                    _uiState.value = DependentDetailUiState.Ready(dependent)
+                    _uiState.value = DependentDetailUiState.Ready(dependent, statusMessage = "note_saved")
                 }
                 .onFailure { error ->
                     _uiState.value = when (error) {
@@ -72,7 +72,7 @@ class DependentDetailViewModel @Inject constructor(
         viewModelScope.launch {
             caregiverRepository.updateNote(dependentId, "")
                 .onSuccess { dependent ->
-                    _uiState.value = DependentDetailUiState.Ready(dependent)
+                    _uiState.value = DependentDetailUiState.Ready(dependent, statusMessage = "note_cleared")
                 }
                 .onFailure { error ->
                     _uiState.value = when (error) {

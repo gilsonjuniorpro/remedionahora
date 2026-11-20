@@ -85,6 +85,9 @@
     <string name="caregiver_dependent_detail_title">Detalhe do dependente</string>
     <string name="caregiver_dependent_detail_not_found">Dependente não encontrado nesta demonstração.</string>
     <string name="caregiver_dependent_note">Nota: %1$s</string>
+    <string name="caregiver_status_dose_confirmed">Dose remota confirmada.</string>
+    <string name="caregiver_status_note_saved">Nota demo salva.</string>
+    <string name="caregiver_status_note_cleared">Nota removida.</string>
     <string name="action_reset_demo">Resetar demonstração</string>
     <string name="action_enable_forced_failure">Forçar falha de rede</string>
     <string name="action_disable_forced_failure">Desligar falha forçada</string>

@@ -39,6 +39,9 @@ data class DependentListContent(
 
     val zeroPendingCount: Int
         get() = dependents.count { it.pendingDoses == 0 }
+
+    val totalDependentCount: Int
+        get() = dependents.size
 }
 
 sealed interface DependentListUiState {

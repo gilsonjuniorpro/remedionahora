@@ -124,6 +124,14 @@ fun MedicationListScreen(
             is MedicationListUiState.Success -> {
                 Text(
                     text = stringResource(
+                        R.string.patient_total_medication_count,
+                        uiState.content.totalMedicationCount,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = stringResource(
                         R.string.patient_low_stock_count,
                         uiState.content.lowStockCount,
                     ),

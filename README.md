@@ -20,6 +20,37 @@ The last selected demo profile is persisted with **DataStore** on device.
 
 ---
 
+## Screenshots
+
+Captured on a Pixel 10 Pro (`docs/screenshots/`). All images render at the same width in three columns.
+
+| Profile selection | About demo | Paciente · medications |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/01-profile-selection.png" width="280" alt="Profile selection"/> | <img src="docs/screenshots/02-about-demo.png" width="280" alt="About demo"/> | <img src="docs/screenshots/03-patient-medications.png" width="280" alt="Paciente medications"/> |
+
+| Paciente · medication detail | Cuidador · dependents | Cuidador · dependent detail |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/04-medication-detail.png" width="280" alt="Medication detail"/> | <img src="docs/screenshots/05-caregiver-dependents.png" width="280" alt="Caregiver dependents"/> | <img src="docs/screenshots/06-dependent-detail.png" width="280" alt="Dependent detail"/> |
+
+With a device or emulator connected (API 34+):
+
+```bash
+./scripts/capture-demo-screenshots.sh
+```
+
+Optional: set `ANDROID_SERIAL` when more than one adb device is attached.
+
+| File | Screen |
+|------|--------|
+| `docs/screenshots/01-profile-selection.png` | Demo profile selection |
+| `docs/screenshots/02-about-demo.png` | About the demo |
+| `docs/screenshots/03-patient-medications.png` | Paciente · medication list |
+| `docs/screenshots/04-medication-detail.png` | Paciente · medication detail |
+| `docs/screenshots/05-caregiver-dependents.png` | Cuidador · dependents list |
+| `docs/screenshots/06-dependent-detail.png` | Cuidador · dependent detail |
+
+---
+
 ## Architecture
 
 ```text
@@ -89,24 +120,6 @@ JaCoCo HTML/XML reports are uploaded as the `jacoco-report` artifact.
 ### Stacked PR helper
 
 `scripts/ship-stacked-pair.sh <feat-branch> <test-branch>` waits for CI, merges the feat PR, retargets the test PR to `main`, and merges it.
-
-### Screenshots
-
-With a device or emulator connected (API 34+):
-
-```bash
-./scripts/capture-demo-screenshots.sh
-```
-
-This installs the debug build and writes:
-
-| File | Screen |
-|------|--------|
-| `docs/screenshots/01-profile-selection.png` | Demo profile selection |
-| `docs/screenshots/02-patient-medications.png` | Paciente medication list |
-| `docs/screenshots/03-caregiver-dependents.png` | Cuidador dependents list |
-
-Optional: set `ANDROID_SERIAL` when more than one adb device is attached, then commit the three PNGs into `docs/screenshots/` so they can be embedded in this README.
 
 ---
 

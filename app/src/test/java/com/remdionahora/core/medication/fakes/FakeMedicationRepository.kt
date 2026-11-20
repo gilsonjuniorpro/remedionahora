@@ -1,6 +1,7 @@
 package com.remdionahora.core.medication.fakes
 
 import com.remdionahora.core.medication.domain.DoseEvent
+import com.remdionahora.core.medication.domain.MedicationError
 import com.remdionahora.core.medication.domain.MedicationRepository
 import com.remdionahora.core.medication.domain.MedicationSummary
 
@@ -41,10 +42,14 @@ class FakeMedicationRepository(
     }
 
     override suspend fun getMedication(medicationId: String): Result<MedicationSummary> =
-        result.mapCatching { list ->
-            list.firstOrNull { it.id == medicationId }
-                ?: throw IllegalArgumentException("not found")
-        }
+        result.fold(
+            onSuccess = { list ->
+                list.firstOrNull { it.id == medicationId }
+                    ?.let { Result.success(it) }
+                    ?: Result.failure(MedicationError.NotFound())
+            },
+            onFailure = { Result.failure(it) },
+        )
 
     override suspend fun markDoseTaken(medicationId: String): Result<MedicationSummary> {
         markCalls += 1

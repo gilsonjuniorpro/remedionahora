@@ -210,7 +210,6 @@ private fun DependentRow(
     onConfirmRemoteDose: (String) -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
-    onClearAllNotes: () -> Unit,
     onOpenDependent: (String) -> Unit,
 ) {
     val a11y = stringResource(

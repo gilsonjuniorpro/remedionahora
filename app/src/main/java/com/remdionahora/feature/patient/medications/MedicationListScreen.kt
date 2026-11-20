@@ -47,6 +47,7 @@ fun MedicationListRoute(
         onSkipDose = viewModel::onSkipDose,
         onToggleLowStockFilter = viewModel::onToggleLowStockFilter,
         onToggleOutOfStockFilter = viewModel::onToggleOutOfStockFilter,
+        onToggleScheduleFilter = viewModel::onToggleScheduleFilter,
         onSearchQueryChange = viewModel::onSearchQueryChange,
         onCycleSortOrder = viewModel::onCycleSortOrder,
         onClearDoseHistory = viewModel::onClearDoseHistory,
@@ -65,6 +66,7 @@ fun MedicationListScreen(
     onSkipDose: (String) -> Unit,
     onToggleLowStockFilter: () -> Unit,
     onToggleOutOfStockFilter: () -> Unit,
+    onToggleScheduleFilter: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onCycleSortOrder: () -> Unit,
     onClearDoseHistory: () -> Unit,
@@ -192,12 +194,26 @@ fun MedicationListScreen(
                         },
                     )
                 }
+                OutlinedButton(
+                    onClick = onToggleScheduleFilter,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = if (uiState.content.showOnlyWithSchedule) {
+                            stringResource(R.string.action_show_all_medications)
+                        } else {
+                            stringResource(R.string.action_show_scheduled_only)
+                        },
+                    )
+                }
                 if (uiState.content.isFilteredEmpty) {
                     val emptyMessage = when {
                         uiState.content.searchQuery.isNotBlank() ->
                             stringResource(R.string.patient_medications_search_empty)
                         uiState.content.showOnlyOutOfStock ->
                             stringResource(R.string.patient_medications_out_of_stock_empty)
+                        uiState.content.showOnlyWithSchedule ->
+                            stringResource(R.string.patient_medications_schedule_empty)
                         else -> stringResource(R.string.patient_medications_filter_empty)
                     }
                     DemoStatusMessage(
@@ -207,6 +223,7 @@ fun MedicationListScreen(
                             if (uiState.content.searchQuery.isNotBlank()) onSearchQueryChange("")
                             if (uiState.content.showOnlyLowStock) onToggleLowStockFilter()
                             if (uiState.content.showOnlyOutOfStock) onToggleOutOfStockFilter()
+                            if (uiState.content.showOnlyWithSchedule) onToggleScheduleFilter()
                         },
                     )
                 } else {

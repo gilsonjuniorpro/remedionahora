@@ -13,6 +13,7 @@ data class MedicationListContent(
     val medications: List<MedicationSummary>,
     val showOnlyLowStock: Boolean = false,
     val showOnlyOutOfStock: Boolean = false,
+    val showOnlyWithSchedule: Boolean = false,
     val searchQuery: String = "",
     val sortOrder: MedicationSortOrder = MedicationSortOrder.NAME,
     val doseEvents: List<DoseEvent> = emptyList(),
@@ -24,6 +25,7 @@ data class MedicationListContent(
                 .asSequence()
                 .filter { !showOnlyLowStock || it.isLowStock }
                 .filter { !showOnlyOutOfStock || it.isOutOfStock }
+                .filter { !showOnlyWithSchedule || it.scheduleLabels.isNotEmpty() }
                 .filter {
                     searchQuery.isBlank() || it.name.contains(searchQuery.trim(), ignoreCase = true)
                 }

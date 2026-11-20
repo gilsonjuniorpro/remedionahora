@@ -49,6 +49,9 @@ data class MedicationListContent(
     val lowStockCount: Int
         get() = medications.count { it.isLowStock }
 
+    val scheduledCount: Int
+        get() = medications.count { it.scheduleLabels.isNotEmpty() }
+
     val outOfStockCount: Int
         get() = medications.count { it.isOutOfStock }
 }

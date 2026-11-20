@@ -140,6 +140,14 @@ fun MedicationListScreen(
                     color = if (uiState.content.outOfStockCount > 0) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Text(
+                    text = stringResource(
+                        R.string.patient_scheduled_count,
+                        uiState.content.scheduledCount,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 uiState.content.statusMessage?.let { key ->
                     val message = when (key) {
                         "dose_taken" -> stringResource(R.string.patient_status_dose_taken)

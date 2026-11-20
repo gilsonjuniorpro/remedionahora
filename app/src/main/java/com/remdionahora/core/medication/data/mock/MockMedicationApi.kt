@@ -25,6 +25,12 @@ class MockMedicationApi @Inject constructor(
             ListMedicationsResponseDto(medications = currentMedications())
         }
 
+    override suspend fun getMedication(medicationId: String): MedicationDto =
+        networkSimulator.run {
+            currentMedications().firstOrNull { it.id == medicationId }
+                ?: throw MedicationError.NotFound()
+        }
+
     override suspend fun markDoseTaken(medicationId: String): MedicationDto =
         networkSimulator.run {
             val current = currentMedications().firstOrNull { it.id == medicationId }

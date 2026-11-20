@@ -37,4 +37,19 @@ class DependentDetailViewModel @Inject constructor(
             )
         }
     }
+
+    fun onConfirmRemoteDose() {
+        viewModelScope.launch {
+            caregiverRepository.confirmRemoteDose(dependentId)
+                .onSuccess { dependent ->
+                    _uiState.value = DependentDetailUiState.Ready(dependent)
+                }
+                .onFailure { error ->
+                    _uiState.value = when (error) {
+                        is CaregiverError.NotFound -> DependentDetailUiState.NotFound
+                        else -> DependentDetailUiState.Error(canRetry = true)
+                    }
+                }
+        }
+    }
 }

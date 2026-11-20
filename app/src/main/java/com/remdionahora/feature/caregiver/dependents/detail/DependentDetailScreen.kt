@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -32,6 +33,7 @@ fun DependentDetailRoute(
     DependentDetailScreen(
         uiState = uiState,
         onRetry = viewModel::refresh,
+        onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
         onBack = onBack,
         modifier = modifier,
     )
@@ -41,6 +43,7 @@ fun DependentDetailRoute(
 fun DependentDetailScreen(
     uiState: DependentDetailUiState,
     onRetry: () -> Unit,
+    onConfirmRemoteDose: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -91,6 +94,13 @@ fun DependentDetailScreen(
                     color = if (dependent.pendingDoses > 0) MaterialTheme.colorScheme.error
                     else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Button(
+                    onClick = onConfirmRemoteDose,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = dependent.pendingDoses > 0,
+                ) {
+                    Text(stringResource(R.string.action_confirm_remote_dose))
+                }
                 if (dependent.note.isNotBlank()) {
                     Text(
                         stringResource(R.string.caregiver_dependent_note, dependent.note),

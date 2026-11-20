@@ -6,16 +6,23 @@ data class DependentListContent(
     val dependents: List<DependentSummary>,
     val showOnlyPending: Boolean = false,
     val searchQuery: String = "",
+    val sortOrder: DependentSortOrder = DependentSortOrder.NAME,
 ) {
     val visibleDependents: List<DependentSummary>
-        get() = dependents
-            .asSequence()
-            .filter { !showOnlyPending || it.pendingDoses > 0 }
-            .filter {
-                searchQuery.isBlank() ||
-                    it.displayName.contains(searchQuery.trim(), ignoreCase = true)
+        get() {
+            val filtered = dependents
+                .asSequence()
+                .filter { !showOnlyPending || it.pendingDoses > 0 }
+                .filter {
+                    searchQuery.isBlank() ||
+                        it.displayName.contains(searchQuery.trim(), ignoreCase = true)
+                }
+            return when (sortOrder) {
+                DependentSortOrder.NAME -> filtered.sortedBy { it.displayName.lowercase() }.toList()
+                DependentSortOrder.PENDING_DESC -> filtered.sortedByDescending { it.pendingDoses }.toList()
+                DependentSortOrder.PENDING_ASC -> filtered.sortedBy { it.pendingDoses }.toList()
             }
-            .toList()
+        }
 
     val isFilteredEmpty: Boolean
         get() = dependents.isNotEmpty() && visibleDependents.isEmpty()

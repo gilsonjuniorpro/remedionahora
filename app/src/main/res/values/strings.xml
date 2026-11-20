@@ -59,6 +59,9 @@
     <string name="caregiver_dependents_filter_a11y_off">Filtro de pendentes desligado</string>
     <string name="caregiver_dependent_pending">%1$d doses pendentes</string>
     <string name="caregiver_dependent_row_a11y">%1$s, %2$s, %3$d doses pendentes</string>
+    <string name="action_sort_dependents_by_name">Ordenar: nome</string>
+    <string name="action_sort_dependents_by_pending_desc">Ordenar: mais pendências</string>
+    <string name="action_sort_dependents_by_pending_asc">Ordenar: menos pendências</string>
     <string name="action_show_pending_only">Mostrar só pendentes</string>
     <string name="action_show_all_dependents">Mostrar todos os dependentes</string>
     <string name="action_confirm_remote_dose">Confirmar dose remota</string>

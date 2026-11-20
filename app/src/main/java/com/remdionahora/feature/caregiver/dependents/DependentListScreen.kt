@@ -97,6 +97,15 @@ fun DependentListScreen(
                 )
             }
             is DependentListUiState.Success -> {
+                Text(
+                    text = stringResource(
+                        R.string.caregiver_total_pending,
+                        uiState.content.totalPendingDoses,
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (uiState.content.totalPendingDoses > 0) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 val searchLabel = stringResource(R.string.caregiver_dependents_search_label)
                 OutlinedTextField(
                     value = uiState.content.searchQuery,

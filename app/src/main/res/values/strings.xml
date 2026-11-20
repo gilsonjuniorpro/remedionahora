@@ -89,5 +89,6 @@
     <string name="about_demo_title">Sobre a demonstração</string>
     <string name="about_demo_body">Remédio na Hora é uma demo offline com backend mock, perfis Paciente e Cuidador, e controles de latência/falha para ensaios de apresentação.</string>
     <string name="about_demo_package">Package: %1$s</string>
+    <string name="about_demo_version">Versão: %1$s</string>
     <string name="action_back">Voltar</string>
 </resources>

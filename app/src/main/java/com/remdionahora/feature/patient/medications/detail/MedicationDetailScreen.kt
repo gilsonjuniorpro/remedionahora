@@ -35,6 +35,7 @@ fun MedicationDetailRoute(
         onRetry = viewModel::refresh,
         onDoseTaken = viewModel::onDoseTaken,
         onRefillStock = viewModel::onRefillStock,
+        onSkipDose = viewModel::onSkipDose,
         onBack = onBack,
         modifier = modifier,
     )
@@ -46,6 +47,7 @@ fun MedicationDetailScreen(
     onRetry: () -> Unit,
     onDoseTaken: () -> Unit,
     onRefillStock: () -> Unit,
+    onSkipDose: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -126,6 +128,12 @@ fun MedicationDetailScreen(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(stringResource(R.string.action_refill_stock))
+                }
+                OutlinedButton(
+                    onClick = onSkipDose,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.action_skip_dose))
                 }
             }
         }

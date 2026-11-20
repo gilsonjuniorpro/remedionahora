@@ -26,6 +26,11 @@ class MedicationRepositoryImpl @Inject constructor(
             dataSource.refillStock(medicationId).toDomain()
         }.mapFailure()
 
+    override suspend fun skipDose(medicationId: String): Result<MedicationSummary> =
+        runCatching {
+            dataSource.skipDose(medicationId).toDomain()
+        }.mapFailure()
+
     private fun <T> Result<T>.mapFailure(): Result<T> =
         recoverCatching { error ->
             throw when (error) {

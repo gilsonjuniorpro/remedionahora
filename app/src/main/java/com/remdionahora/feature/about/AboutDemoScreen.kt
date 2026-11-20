@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.remdionahora.BuildConfig
 import com.remdionahora.R
 
 @Composable
@@ -44,6 +45,10 @@ fun AboutDemoScreen(
         )
         Text(
             text = stringResource(R.string.about_demo_package, "com.remdionahora"),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Text(
+            text = stringResource(R.string.about_demo_version, BuildConfig.VERSION_NAME),
             style = MaterialTheme.typography.bodyMedium,
         )
         OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {

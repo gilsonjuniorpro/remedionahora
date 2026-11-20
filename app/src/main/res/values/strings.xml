@@ -41,6 +41,7 @@
     <string name="patient_status_history_cleared">Histórico de doses limpo.</string>
     <string name="action_clear_dose_history">Limpar histórico</string>
     <string name="patient_low_stock_count">Remédios com estoque baixo: %1$d</string>
+    <string name="patient_out_of_stock_count">Remédios sem estoque: %1$d</string>
     <string name="patient_medication_detail_title">Detalhe do remédio</string>
     <string name="patient_medication_detail_not_found">Remédio não encontrado nesta demonstração.</string>
     <string name="patient_medication_detail_schedule">Horários: %1$s</string>

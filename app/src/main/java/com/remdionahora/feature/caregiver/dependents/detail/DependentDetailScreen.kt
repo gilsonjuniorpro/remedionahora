@@ -34,6 +34,8 @@ fun DependentDetailRoute(
         uiState = uiState,
         onRetry = viewModel::refresh,
         onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
+        onSaveDemoNote = viewModel::onSaveDemoNote,
+        onClearNote = viewModel::onClearNote,
         onBack = onBack,
         modifier = modifier,
     )
@@ -44,6 +46,8 @@ fun DependentDetailScreen(
     uiState: DependentDetailUiState,
     onRetry: () -> Unit,
     onConfirmRemoteDose: () -> Unit,
+    onSaveDemoNote: () -> Unit,
+    onClearNote: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -107,6 +111,18 @@ fun DependentDetailScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    OutlinedButton(
+                        onClick = onClearNote,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(R.string.action_clear_demo_note))
+                    }
+                }
+                OutlinedButton(
+                    onClick = onSaveDemoNote,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.action_add_demo_note))
                 }
             }
         }

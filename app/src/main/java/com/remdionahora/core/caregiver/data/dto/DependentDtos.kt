@@ -7,4 +7,5 @@ data class DependentDto(
     val displayName: String,
     val relationshipLabel: String,
     val pendingDoses: Int,
+    val note: String = "",
 )

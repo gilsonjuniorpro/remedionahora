@@ -5,4 +5,6 @@ interface CaregiverRepository {
     suspend fun confirmRemoteDose(dependentId: String): Result<DependentSummary>
 
     suspend fun confirmAllPendingDoses(): Result<List<DependentSummary>>
+
+    suspend fun updateNote(dependentId: String, note: String): Result<DependentSummary>
 }

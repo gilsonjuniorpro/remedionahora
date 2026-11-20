@@ -79,4 +79,14 @@ class DependentListViewModel @Inject constructor(
                 }
         }
     }
+
+    fun onSaveNote(dependentId: String, note: String) {
+        viewModelScope.launch {
+            caregiverRepository.updateNote(dependentId, note)
+                .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = DependentListUiState.Error(canRetry = true)
+                }
+        }
+    }
 }

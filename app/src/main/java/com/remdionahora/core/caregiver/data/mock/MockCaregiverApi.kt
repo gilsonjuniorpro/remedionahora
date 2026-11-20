@@ -16,6 +16,9 @@ class MockCaregiverApi @Inject constructor(
     private val pending = ConcurrentHashMap<String, Int>().apply {
         CaregiverSeed.dependents.forEach { put(it.id, it.pendingDoses) }
     }
+    private val notes = ConcurrentHashMap<String, String>().apply {
+        CaregiverSeed.dependents.forEach { put(it.id, it.note) }
+    }
 
     override suspend fun listDependents(): ListDependentsResponseDto =
         networkSimulator.run {
@@ -38,13 +41,28 @@ class MockCaregiverApi @Inject constructor(
             ListDependentsResponseDto(dependents = currentDependents())
         }
 
+    override suspend fun updateNote(dependentId: String, note: String): DependentDto =
+        networkSimulator.run {
+            val current = currentDependents().firstOrNull { it.id == dependentId }
+                ?: throw CaregiverError.NotFound()
+            notes[dependentId] = note
+            current.copy(note = note)
+        }
+
     fun resetPendingDoses() {
         pending.clear()
-        CaregiverSeed.dependents.forEach { pending[it.id] = it.pendingDoses }
+        notes.clear()
+        CaregiverSeed.dependents.forEach {
+            pending[it.id] = it.pendingDoses
+            notes[it.id] = it.note
+        }
     }
 
     private fun currentDependents(): List<DependentDto> =
         CaregiverSeed.dependents.map { seed ->
-            seed.copy(pendingDoses = pending[seed.id] ?: seed.pendingDoses)
+            seed.copy(
+                pendingDoses = pending[seed.id] ?: seed.pendingDoses,
+                note = notes[seed.id] ?: seed.note,
+            )
         }
 }

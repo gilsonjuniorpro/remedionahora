@@ -43,6 +43,7 @@ fun DependentListRoute(
         onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
         onConfirmAllPending = viewModel::onConfirmAllPending,
         onSearchQueryChange = viewModel::onSearchQueryChange,
+        onSaveNote = viewModel::onSaveNote,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -56,6 +57,7 @@ fun DependentListScreen(
     onConfirmRemoteDose: (String) -> Unit,
     onConfirmAllPending: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
+    onSaveNote: (String, String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -151,6 +153,7 @@ fun DependentListScreen(
                             DependentRow(
                                 dependent = dependent,
                                 onConfirmRemoteDose = onConfirmRemoteDose,
+                                onSaveNote = onSaveNote,
                             )
                         }
                     }
@@ -164,6 +167,7 @@ fun DependentListScreen(
 private fun DependentRow(
     dependent: DependentSummary,
     onConfirmRemoteDose: (String) -> Unit,
+    onSaveNote: (String, String) -> Unit,
 ) {
     val a11y = stringResource(
         R.string.caregiver_dependent_row_a11y,
@@ -183,12 +187,27 @@ private fun DependentRow(
             color = if (dependent.pendingDoses > 0) MaterialTheme.colorScheme.error
             else MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (dependent.note.isNotBlank()) {
+            Text(
+                text = stringResource(R.string.caregiver_dependent_note, dependent.note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Button(
             onClick = { onConfirmRemoteDose(dependent.id) },
             modifier = Modifier.fillMaxWidth(),
             enabled = dependent.pendingDoses > 0,
         ) {
             Text(stringResource(R.string.action_confirm_remote_dose))
+        }
+        OutlinedButton(
+            onClick = {
+                onSaveNote(dependent.id, "Checar estoque amanhã")
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.action_add_demo_note))
         }
     }
 }

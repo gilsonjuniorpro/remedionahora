@@ -19,6 +19,7 @@ class DependentListViewModel @Inject constructor(
     val uiState: StateFlow<DependentListUiState> = _uiState.asStateFlow()
     private var showOnlyPending = false
     private var searchQuery = ""
+    private var sortOrder: DependentSortOrder = DependentSortOrder.NAME
     private var cached: List<DependentSummary> = emptyList()
 
     init { refresh() }
@@ -30,7 +31,9 @@ class DependentListViewModel @Inject constructor(
                 onSuccess = { dependents ->
                     cached = dependents
                     if (dependents.isEmpty()) DependentListUiState.Empty
-                    else DependentListUiState.Success(DependentListContent(dependents, showOnlyPending, searchQuery))
+                    else DependentListUiState.Success(
+                        DependentListContent(dependents, showOnlyPending, searchQuery, sortOrder),
+                    )
                 },
                 onFailure = { DependentListUiState.Error(canRetry = true) },
             )
@@ -47,15 +50,28 @@ class DependentListViewModel @Inject constructor(
         publishCachedSuccess()
     }
 
+    fun onCycleSortOrder() {
+        sortOrder = when (sortOrder) {
+            DependentSortOrder.NAME -> DependentSortOrder.PENDING_DESC
+            DependentSortOrder.PENDING_DESC -> DependentSortOrder.PENDING_ASC
+            DependentSortOrder.PENDING_ASC -> DependentSortOrder.NAME
+        }
+        publishCachedSuccess()
+    }
+
     private fun publishCachedSuccess() {
         val current = _uiState.value
         if (current is DependentListUiState.Success) {
             _uiState.value = DependentListUiState.Success(
-                current.content.copy(showOnlyPending = showOnlyPending, searchQuery = searchQuery),
+                current.content.copy(
+                    showOnlyPending = showOnlyPending,
+                    searchQuery = searchQuery,
+                    sortOrder = sortOrder,
+                ),
             )
         } else if (cached.isNotEmpty()) {
             _uiState.value = DependentListUiState.Success(
-                DependentListContent(cached, showOnlyPending, searchQuery),
+                DependentListContent(cached, showOnlyPending, searchQuery, sortOrder),
             )
         }
     }

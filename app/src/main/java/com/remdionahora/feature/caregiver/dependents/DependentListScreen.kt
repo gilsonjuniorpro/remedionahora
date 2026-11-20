@@ -43,6 +43,7 @@ fun DependentListRoute(
         onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
         onConfirmAllPending = viewModel::onConfirmAllPending,
         onSearchQueryChange = viewModel::onSearchQueryChange,
+        onCycleSortOrder = viewModel::onCycleSortOrder,
         onSaveNote = viewModel::onSaveNote,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
@@ -57,6 +58,7 @@ fun DependentListScreen(
     onConfirmRemoteDose: (String) -> Unit,
     onConfirmAllPending: () -> Unit,
     onSearchQueryChange: (String) -> Unit,
+    onCycleSortOrder: () -> Unit,
     onSaveNote: (String, String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
@@ -127,6 +129,20 @@ fun DependentListScreen(
                     enabled = uiState.content.dependents.any { it.pendingDoses > 0 },
                 ) {
                     Text(stringResource(R.string.action_confirm_all_pending))
+                }
+                OutlinedButton(
+                    onClick = onCycleSortOrder,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = when (uiState.content.sortOrder) {
+                            DependentSortOrder.NAME -> stringResource(R.string.action_sort_dependents_by_name)
+                            DependentSortOrder.PENDING_DESC ->
+                                stringResource(R.string.action_sort_dependents_by_pending_desc)
+                            DependentSortOrder.PENDING_ASC ->
+                                stringResource(R.string.action_sort_dependents_by_pending_asc)
+                        },
+                    )
                 }
                 OutlinedButton(
                     onClick = onTogglePendingFilter,

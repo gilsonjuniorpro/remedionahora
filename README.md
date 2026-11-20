@@ -140,6 +140,7 @@ quality sections match what landed on `main`.
 - [x] Patient dose event history
 - [x] Caregiver dependent notes
 - [x] Patient action status messages
+- [x] Caregiver pending total summary
 
 ### Phase 2 — real API
 

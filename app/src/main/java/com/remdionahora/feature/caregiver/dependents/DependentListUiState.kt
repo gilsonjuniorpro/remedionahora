@@ -19,6 +19,9 @@ data class DependentListContent(
 
     val isFilteredEmpty: Boolean
         get() = dependents.isNotEmpty() && visibleDependents.isEmpty()
+
+    val totalPendingDoses: Int
+        get() = dependents.sumOf { it.pendingDoses }
 }
 
 sealed interface DependentListUiState {

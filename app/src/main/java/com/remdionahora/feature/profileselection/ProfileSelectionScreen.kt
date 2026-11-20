@@ -30,6 +30,7 @@ import com.remdionahora.core.demo.domain.DemoProfile
 @Composable
 fun ProfileSelectionRoute(
     onProfileChosen: (DemoProfile) -> Unit,
+    onOpenAbout: () -> Unit,
     viewModel: ProfileSelectionViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -43,6 +44,7 @@ fun ProfileSelectionRoute(
         onResetDemo = viewModel::onResetDemo,
         onToggleForceFailure = viewModel::onToggleForceFailure,
         onToggleHighLatency = viewModel::onToggleHighLatency,
+        onOpenAbout = onOpenAbout,
     )
 }
 
@@ -53,6 +55,7 @@ fun ProfileSelectionScreen(
     onResetDemo: () -> Unit,
     onToggleForceFailure: () -> Unit,
     onToggleHighLatency: () -> Unit,
+    onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -77,6 +80,12 @@ fun ProfileSelectionScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(modifier = Modifier.height(8.dp))
+        OutlinedButton(
+            onClick = onOpenAbout,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = stringResource(R.string.action_about_demo))
+        }
         OutlinedButton(
             onClick = onResetDemo,
             modifier = Modifier.fillMaxWidth(),

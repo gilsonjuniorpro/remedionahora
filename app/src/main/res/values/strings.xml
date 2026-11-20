@@ -54,4 +54,9 @@
     <string name="action_enable_forced_failure">Forçar falha de rede</string>
     <string name="action_disable_forced_failure">Desligar falha forçada</string>
     <string name="action_toggle_latency">Latência demo: %1$d ms</string>
+    <string name="action_about_demo">Sobre a demonstração</string>
+    <string name="about_demo_title">Sobre a demonstração</string>
+    <string name="about_demo_body">Remédio na Hora é uma demo offline com backend mock, perfis Paciente e Cuidador, e controles de latência/falha para ensaios de apresentação.</string>
+    <string name="about_demo_package">Package: %1$s</string>
+    <string name="action_back">Voltar</string>
 </resources>

@@ -13,6 +13,9 @@ data object PatientHubRoute
 @Serializable
 data object CaregiverHubRoute
 
+@Serializable
+data object AboutDemoRoute
+
 fun NavController.navigateToProfileHub(profile: DemoProfile) {
     when (profile) {
         DemoProfile.PATIENT -> navigate(PatientHubRoute) { launchSingleTop = true }

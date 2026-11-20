@@ -86,6 +86,15 @@ fun DependentDetailScreen(
             }
             is DependentDetailUiState.Ready -> {
                 val dependent = uiState.dependent
+                uiState.statusMessage?.let { key ->
+                    val message = when (key) {
+                        "dose_confirmed" -> stringResource(R.string.caregiver_status_dose_confirmed)
+                        "note_saved" -> stringResource(R.string.caregiver_status_note_saved)
+                        "note_cleared" -> stringResource(R.string.caregiver_status_note_cleared)
+                        else -> key
+                    }
+                    DemoStatusMessage(message = message)
+                }
                 Text(dependent.displayName, style = MaterialTheme.typography.titleLarge)
                 Text(
                     dependent.relationshipLabel,

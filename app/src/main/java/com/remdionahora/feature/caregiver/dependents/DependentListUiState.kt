@@ -5,12 +5,20 @@ import com.remdionahora.core.caregiver.domain.DependentSummary
 data class DependentListContent(
     val dependents: List<DependentSummary>,
     val showOnlyPending: Boolean = false,
+    val searchQuery: String = "",
 ) {
     val visibleDependents: List<DependentSummary>
-        get() = if (showOnlyPending) dependents.filter { it.pendingDoses > 0 } else dependents
+        get() = dependents
+            .asSequence()
+            .filter { !showOnlyPending || it.pendingDoses > 0 }
+            .filter {
+                searchQuery.isBlank() ||
+                    it.displayName.contains(searchQuery.trim(), ignoreCase = true)
+            }
+            .toList()
 
     val isFilteredEmpty: Boolean
-        get() = showOnlyPending && dependents.isNotEmpty() && visibleDependents.isEmpty()
+        get() = dependents.isNotEmpty() && visibleDependents.isEmpty()
 }
 
 sealed interface DependentListUiState {

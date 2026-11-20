@@ -12,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,6 +42,7 @@ fun DependentListRoute(
         onTogglePendingFilter = viewModel::onTogglePendingFilter,
         onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
         onConfirmAllPending = viewModel::onConfirmAllPending,
+        onSearchQueryChange = viewModel::onSearchQueryChange,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -53,6 +55,7 @@ fun DependentListScreen(
     onTogglePendingFilter: () -> Unit,
     onConfirmRemoteDose: (String) -> Unit,
     onConfirmAllPending: () -> Unit,
+    onSearchQueryChange: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {

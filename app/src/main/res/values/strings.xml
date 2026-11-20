@@ -38,6 +38,8 @@
     <string name="caregiver_dependents_loading">Carregando dependentes</string>
     <string name="caregiver_dependents_empty">Nenhum dependente cadastrado nesta demonstração.</string>
     <string name="caregiver_dependents_filter_empty">Nenhum dependente com dose pendente neste filtro.</string>
+    <string name="caregiver_dependents_search_label">Buscar dependente</string>
+    <string name="caregiver_dependents_search_empty">Nenhum dependente corresponde à busca.</string>
     <string name="caregiver_dependents_error">Não foi possível carregar os dependentes. Tente de novo.</string>
     <string name="caregiver_dependents_filter_a11y_on">Filtro de pendentes ativo</string>
     <string name="caregiver_dependents_filter_a11y_off">Filtro de pendentes desligado</string>

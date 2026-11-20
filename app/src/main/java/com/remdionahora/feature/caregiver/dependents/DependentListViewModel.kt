@@ -18,6 +18,7 @@ class DependentListViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<DependentListUiState>(DependentListUiState.Loading)
     val uiState: StateFlow<DependentListUiState> = _uiState.asStateFlow()
     private var showOnlyPending = false
+    private var searchQuery = ""
     private var cached: List<DependentSummary> = emptyList()
 
     init { refresh() }
@@ -29,7 +30,7 @@ class DependentListViewModel @Inject constructor(
                 onSuccess = { dependents ->
                     cached = dependents
                     if (dependents.isEmpty()) DependentListUiState.Empty
-                    else DependentListUiState.Success(DependentListContent(dependents, showOnlyPending))
+                    else DependentListUiState.Success(DependentListContent(dependents, showOnlyPending, searchQuery))
                 },
                 onFailure = { DependentListUiState.Error(canRetry = true) },
             )
@@ -38,11 +39,24 @@ class DependentListViewModel @Inject constructor(
 
     fun onTogglePendingFilter() {
         showOnlyPending = !showOnlyPending
+        publishCachedSuccess()
+    }
+
+    fun onSearchQueryChange(query: String) {
+        searchQuery = query
+        publishCachedSuccess()
+    }
+
+    private fun publishCachedSuccess() {
         val current = _uiState.value
         if (current is DependentListUiState.Success) {
-            _uiState.value = DependentListUiState.Success(current.content.copy(showOnlyPending = showOnlyPending))
+            _uiState.value = DependentListUiState.Success(
+                current.content.copy(showOnlyPending = showOnlyPending, searchQuery = searchQuery),
+            )
         } else if (cached.isNotEmpty()) {
-            _uiState.value = DependentListUiState.Success(DependentListContent(cached, showOnlyPending))
+            _uiState.value = DependentListUiState.Success(
+                DependentListContent(cached, showOnlyPending, searchQuery),
+            )
         }
     }
 

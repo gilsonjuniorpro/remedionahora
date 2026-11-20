@@ -15,6 +15,7 @@ data class MedicationListContent(
     val searchQuery: String = "",
     val sortOrder: MedicationSortOrder = MedicationSortOrder.NAME,
     val doseEvents: List<DoseEvent> = emptyList(),
+    val statusMessage: String? = null,
 ) {
     val visibleMedications: List<MedicationSummary>
         get() {

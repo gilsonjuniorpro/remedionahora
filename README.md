@@ -139,6 +139,7 @@ quality sections match what landed on `main`.
 - [x] About demo screen
 - [x] Patient dose event history
 - [x] Caregiver dependent notes
+- [x] Patient action status messages
 
 ### Phase 2 — real API
 

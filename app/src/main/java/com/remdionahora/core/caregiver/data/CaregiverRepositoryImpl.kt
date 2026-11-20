@@ -36,6 +36,11 @@ class CaregiverRepositoryImpl @Inject constructor(
             dataSource.updateNote(dependentId, note).toDomain()
         }.mapFailure()
 
+    override suspend fun clearAllNotes(): Result<List<DependentSummary>> =
+        runCatching {
+            dataSource.clearAllNotes().dependents.map { it.toDomain() }
+        }.mapFailure()
+
     private fun DependentDto.toDomain(): DependentSummary =
         DependentSummary(id, displayName, relationshipLabel, pendingDoses, note)
 

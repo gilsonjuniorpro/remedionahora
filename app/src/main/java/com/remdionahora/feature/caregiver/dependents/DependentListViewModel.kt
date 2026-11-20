@@ -115,6 +115,16 @@ class DependentListViewModel @Inject constructor(
         }
     }
 
+    fun onClearAllNotes() {
+        viewModelScope.launch {
+            caregiverRepository.clearAllNotes()
+                .onSuccess { refresh() }
+                .onFailure {
+                    _uiState.value = DependentListUiState.Error(canRetry = true)
+                }
+        }
+    }
+
     fun onClearNote(dependentId: String) {
         onSaveNote(dependentId, "")
     }

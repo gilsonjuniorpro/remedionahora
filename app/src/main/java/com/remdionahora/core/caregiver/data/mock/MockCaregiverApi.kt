@@ -55,6 +55,12 @@ class MockCaregiverApi @Inject constructor(
             current.copy(note = note)
         }
 
+    override suspend fun clearAllNotes(): ListDependentsResponseDto =
+        networkSimulator.run {
+            notes.keys.forEach { notes[it] = "" }
+            ListDependentsResponseDto(dependents = currentDependents())
+        }
+
     fun resetPendingDoses() {
         pending.clear()
         notes.clear()

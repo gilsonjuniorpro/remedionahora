@@ -48,6 +48,7 @@ fun DependentListRoute(
         onCycleRelationshipFilter = viewModel::onCycleRelationshipFilter,
         onSaveNote = viewModel::onSaveNote,
         onClearNote = viewModel::onClearNote,
+        onClearAllNotes = viewModel::onClearAllNotes,
         onOpenDependent = onOpenDependent,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
@@ -66,6 +67,7 @@ fun DependentListScreen(
     onCycleRelationshipFilter: () -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
+    onClearAllNotes: () -> Unit,
     onOpenDependent: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
@@ -136,6 +138,13 @@ fun DependentListScreen(
                     enabled = uiState.content.dependents.any { it.pendingDoses > 0 },
                 ) {
                     Text(stringResource(R.string.action_confirm_all_pending))
+                }
+                OutlinedButton(
+                    onClick = onClearAllNotes,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = uiState.content.dependents.any { it.note.isNotBlank() },
+                ) {
+                    Text(stringResource(R.string.action_clear_all_notes))
                 }
                 OutlinedButton(
                     onClick = onCycleSortOrder,

@@ -54,6 +54,9 @@ data class MedicationListContent(
 
     val outOfStockCount: Int
         get() = medications.count { it.isOutOfStock }
+
+    val totalRemainingDoses: Int
+        get() = medications.sumOf { it.remainingDoses }
 }
 
 sealed interface MedicationListUiState {

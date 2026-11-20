@@ -47,6 +47,7 @@ fun DependentListRoute(
         onCycleSortOrder = viewModel::onCycleSortOrder,
         onSaveNote = viewModel::onSaveNote,
         onClearNote = viewModel::onClearNote,
+        onClearAllNotes = viewModel::onClearAllNotes,
         onOpenDependent = onOpenDependent,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
@@ -64,6 +65,7 @@ fun DependentListScreen(
     onCycleSortOrder: () -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
+    onClearAllNotes: () -> Unit,
     onOpenDependent: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
@@ -136,6 +138,13 @@ fun DependentListScreen(
                     Text(stringResource(R.string.action_confirm_all_pending))
                 }
                 OutlinedButton(
+                    onClick = onClearAllNotes,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = uiState.content.dependents.any { it.note.isNotBlank() },
+                ) {
+                    Text(stringResource(R.string.action_clear_all_notes))
+                }
+                OutlinedButton(
                     onClick = onCycleSortOrder,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -201,6 +210,7 @@ private fun DependentRow(
     onConfirmRemoteDose: (String) -> Unit,
     onSaveNote: (String, String) -> Unit,
     onClearNote: (String) -> Unit,
+    onClearAllNotes: () -> Unit,
     onOpenDependent: (String) -> Unit,
 ) {
     val a11y = stringResource(

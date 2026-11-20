@@ -59,4 +59,9 @@ class FakeCaregiverRepository(
         Result.success(
             DependentSummary(dependentId, "n/a", "n/a", 0, note),
         )
+
+    override suspend fun clearAllNotes(): Result<List<DependentSummary>> {
+        result = result.map { list -> list.map { it.copy(note = "") } }
+        return result
+    }
 }

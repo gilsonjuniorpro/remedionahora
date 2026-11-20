@@ -16,6 +16,7 @@ class MockMedicationApi @Inject constructor(
     private val stock = ConcurrentHashMap<String, Int>().apply {
         MedicationSeed.medications.forEach { put(it.id, it.remainingDoses) }
     }
+    private val lastTaken = ConcurrentHashMap<String, String>()
 
     override suspend fun listMedications(): ListMedicationsResponseDto =
         networkSimulator.run {
@@ -29,7 +30,11 @@ class MockMedicationApi @Inject constructor(
             val remaining = stock[medicationId] ?: current.remainingDoses
             if (remaining <= 0) throw MedicationError.OutOfStock()
             stock[medicationId] = remaining - 1
-            current.copy(remainingDoses = remaining - 1)
+            lastTaken[medicationId] = DEMO_LAST_TAKEN_LABEL
+            current.copy(
+                remainingDoses = remaining - 1,
+                lastTakenLabel = DEMO_LAST_TAKEN_LABEL,
+            )
         }
 
     override suspend fun refillStock(medicationId: String): MedicationDto =
@@ -37,16 +42,24 @@ class MockMedicationApi @Inject constructor(
             val seed = MedicationSeed.medications.firstOrNull { it.id == medicationId }
                 ?: throw MedicationError.NotFound()
             stock[medicationId] = seed.remainingDoses
-            seed
+            seed.copy(lastTakenLabel = lastTaken[medicationId])
         }
 
     fun resetStock() {
         stock.clear()
+        lastTaken.clear()
         MedicationSeed.medications.forEach { stock[it.id] = it.remainingDoses }
     }
 
     private fun currentMedications(): List<MedicationDto> =
         MedicationSeed.medications.map { seed ->
-            seed.copy(remainingDoses = stock[seed.id] ?: seed.remainingDoses)
+            seed.copy(
+                remainingDoses = stock[seed.id] ?: seed.remainingDoses,
+                lastTakenLabel = lastTaken[seed.id],
+            )
         }
+
+    companion object {
+        const val DEMO_LAST_TAKEN_LABEL = "Agora (demo)"
+    }
 }

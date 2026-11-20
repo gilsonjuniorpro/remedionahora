@@ -12,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,6 +42,7 @@ fun DependentListRoute(
         onTogglePendingFilter = viewModel::onTogglePendingFilter,
         onConfirmRemoteDose = viewModel::onConfirmRemoteDose,
         onConfirmAllPending = viewModel::onConfirmAllPending,
+        onSearchQueryChange = viewModel::onSearchQueryChange,
         onSwitchProfile = onSwitchProfile,
         modifier = modifier,
     )
@@ -53,6 +55,7 @@ fun DependentListScreen(
     onTogglePendingFilter: () -> Unit,
     onConfirmRemoteDose: (String) -> Unit,
     onConfirmAllPending: () -> Unit,
+    onSearchQueryChange: (String) -> Unit,
     onSwitchProfile: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -92,6 +95,16 @@ fun DependentListScreen(
                 )
             }
             is DependentListUiState.Success -> {
+                val searchLabel = stringResource(R.string.caregiver_dependents_search_label)
+                OutlinedTextField(
+                    value = uiState.content.searchQuery,
+                    onValueChange = onSearchQueryChange,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { contentDescription = searchLabel },
+                    label = { Text(searchLabel) },
+                    singleLine = true,
+                )
                 val filterState = if (uiState.content.showOnlyPending) {
                     stringResource(R.string.caregiver_dependents_filter_a11y_on)
                 } else {
@@ -116,10 +129,18 @@ fun DependentListScreen(
                     )
                 }
                 if (uiState.content.isFilteredEmpty) {
+                    val emptyMessage = if (uiState.content.searchQuery.isNotBlank()) {
+                        stringResource(R.string.caregiver_dependents_search_empty)
+                    } else {
+                        stringResource(R.string.caregiver_dependents_filter_empty)
+                    }
                     DemoStatusMessage(
-                        message = stringResource(R.string.caregiver_dependents_filter_empty),
+                        message = emptyMessage,
                         actionLabel = stringResource(R.string.action_show_all_dependents),
-                        onAction = onTogglePendingFilter,
+                        onAction = {
+                            if (uiState.content.searchQuery.isNotBlank()) onSearchQueryChange("")
+                            if (uiState.content.showOnlyPending) onTogglePendingFilter()
+                        },
                     )
                 } else {
                     LazyColumn(
